@@ -3,13 +3,14 @@ import axios from 'axios';
 import { FaPrint, FaShoppingCart } from 'react-icons/fa';
 import { formatPrice } from '../utils/currency';
 import './AdminCarts.css';
+import { getApiUrl, UPLOADS_URL } from '../config/api';
 
 const AdminCarts = () => {
   const [carts, setCarts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/cart/admin/all')
+    axios    .get(getApiUrl('cart/admin/all'))
       .then((res) => setCarts(res.data))
       .catch((error) => {
         console.error('Erreur chargement paniers admin :', error);
@@ -75,7 +76,7 @@ const AdminCarts = () => {
                   {cart.items.map((item) => (
                     <div className="admin-cart-item" key={item._id}>
                       <img
-                        src={`http://localhost:5000/uploads/${item.product?.images?.[0] || item.product?.imageUrl}`}
+                        src={`${UPLOADS_URL}/${item.product?.images?.[0] || item.product?.imageUrl}`}
                         alt={item.product?.name || 'Produit'}
                       />
                       <div>

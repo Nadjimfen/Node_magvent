@@ -4,6 +4,11 @@ node_modules/
 # Secrets et variables d'environnement
 .env
 .env.*
+backend/.env
+frontend/magvet/.env
+frontend/magvet/.env.*
+!backend/.env.example
+!frontend/magvet/.env.example
 
 # Fichiers générés
 build/

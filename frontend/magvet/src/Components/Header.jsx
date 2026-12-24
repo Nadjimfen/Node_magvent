@@ -2,8 +2,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState, useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import { FaBars, FaTimes, FaUserCircle, FaMoon, FaSun, FaGlobe } from "react-icons/fa";
-import { useCart } from '../contexts/CartContext';
+import { useCart } from '../contexts/CartContext.js';
 import axios from 'axios';
+import { getApiUrl } from '../config/api';
 import './Header.css'; 
 
 const Header = () => {
@@ -16,7 +17,7 @@ const Header = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/categories')
+    axios.get(getApiUrl('categories'))
       .then((res) => setCategories(res.data))
       .catch((err) => console.error('Erreur chargement catégories :', err));
   }, []);

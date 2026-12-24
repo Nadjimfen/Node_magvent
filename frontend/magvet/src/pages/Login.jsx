@@ -2,6 +2,7 @@ import { useState, useContext } from 'react';
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 import { AuthContext } from '../contexts/AuthContext';
+import { getApiUrl } from '../config/api';
 import './Auth.css';
 
 const Login = () => {
@@ -18,7 +19,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', {
+      const res = await axios.post(getApiUrl('auth/login'), {
         email: form.email.trim().toLowerCase(),
         password: form.password
       });

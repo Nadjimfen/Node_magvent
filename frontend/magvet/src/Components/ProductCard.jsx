@@ -2,6 +2,7 @@ import { useContext, useState } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
 import { toast } from 'react-toastify';
 import axios from 'axios'; // 🔴 AJOUTE CECI EN HAUT
+import { getApiUrl, UPLOADS_URL } from '../config/api'; // 🔴 AJOUTE CECI EN HAUT
 import { formatPrice } from '../utils/currency';
 
 const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier" }) => {
@@ -18,7 +19,7 @@ const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier"
     }
     if (user) {
       // Enregistrer l’ajout côté admin
-      axios.post("http://localhost:5000/api/cartlog", {
+      axios.post(getApiUrl("cartlog"), {
   userId: user._id,
   productId: product._id,
   quantity: 1,
@@ -41,7 +42,7 @@ const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier"
   return (
     <div className="product-card">
       <img
-        src={`http://localhost:5000/uploads/${productImages[activeImageIndex] || product.imageUrl}`}
+        src={`${UPLOADS_URL}/${productImages[activeImageIndex] || product.imageUrl}`}
         alt={product.name}
         className="product-image"
       />
@@ -56,7 +57,7 @@ const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier"
               aria-label={`Afficher l'image ${index + 1}`}
             >
               <img
-                src={`http://localhost:5000/uploads/${imageName}`}
+                src={`${UPLOADS_URL}/${imageName}`}
                 alt=""
               />
             </button>

@@ -3,8 +3,9 @@ import axios from 'axios';
 import { useLocation } from 'react-router-dom';
 import ProductCard from '../Components/ProductCard';
 import './ProductList.css';
-import { useCart } from '../contexts/CartContext';
+import { useCart } from '../contexts/CartContext.js';
 import { AuthContext } from '../contexts/AuthContext';
+import { getApiUrl } from '../config/api';
 
 
 const ProductList = () => {
@@ -14,7 +15,7 @@ const ProductList = () => {
   const { user } = useContext(AuthContext); // ✅ AJOUT ICI
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/products')
+    axios.get(getApiUrl('products'))
       .then((res) => {
         const allProducts = res.data;
 
@@ -44,7 +45,7 @@ const ProductList = () => {
     try {
       addToCart(product);
 
-      await axios.post("http://localhost:5000/api/cartlogs", {
+      await axios.post(getApiUrl('cartlogs'), {
         userId: user?._id || null,
         productId: product._id,
         quantity: 1

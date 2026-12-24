@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { FaEdit, FaTrash, FaSave, FaTimes } from 'react-icons/fa';
 import './CategoryManager.css';
+import { getApiUrl } from '../config/api';
 
 const CategoryManager = () => {
   const [categories, setCategories] = useState([]);
@@ -11,7 +12,7 @@ const CategoryManager = () => {
 
   const loadCategories = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/categories');
+      const res = await axios.get(getApiUrl('categories'));
       setCategories(res.data);
     } catch (error) {
       console.error('Erreur chargement catégories :', error);
@@ -25,7 +26,7 @@ const CategoryManager = () => {
   const handleAdd = async (event) => {
     event.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/categories', { name });
+      await axios.post(getApiUrl('categories'), { name });
       setName('');
       await loadCategories();
     } catch (error) {
@@ -35,7 +36,7 @@ const CategoryManager = () => {
 
   const handleUpdate = async (id) => {
     try {
-      await axios.put(`http://localhost:5000/api/categories/${id}`, { name: editingName });
+      await axios.put(getApiUrl(`categories/${id}`), { name: editingName });
       setEditingId(null);
       setEditingName('');
       await loadCategories();
@@ -48,7 +49,7 @@ const CategoryManager = () => {
     if (!window.confirm('Supprimer cette catégorie ?')) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/categories/${id}`);
+      await axios.delete(getApiUrl(`categories/${id}`));
       await loadCategories();
     } catch (error) {
       alert(error.response?.data?.message || 'Erreur lors de la suppression');

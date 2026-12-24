@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { getApiUrl, UPLOADS_URL } from '../config/api';
 import './EditProduct.css';
 
 const EditProduct = () => {
@@ -20,13 +21,13 @@ const EditProduct = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/categories')
+    axios.get(getApiUrl('categories'))
       .then((res) => setCategories(res.data))
       .catch((err) => console.error('Erreur chargement catégories :', err));
   }, []);
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/products`)
+    axios.get(getApiUrl('products'))
       .then((res) => {
         const product = res.data.find(p => p._id === id);
         if (product) setFormData(product);
@@ -70,7 +71,7 @@ const handleSubmit = async (e) => {
   try {
     
       
-    await axios.put(`http://localhost:5000/api/products/${id}`, formDataToSend, {
+    await axios.put(getApiUrl(`products/${id}`), formDataToSend, {
       headers: { "Content-Type": "multipart/form-data" }
     });
     alert("Produit mis à jour avec image !");
@@ -125,7 +126,7 @@ const handleSubmit = async (e) => {
       {(formData.images?.length ? formData.images : [formData.imageUrl]).map((imageName) => (
         <img
           key={imageName}
-          src={`http://localhost:5000/uploads/${imageName}`}
+          src={`${UPLOADS_URL}/${imageName}`}
           alt="Aperçu"
           style={{ width: "120px", borderRadius: "8px", marginBottom: "1rem" }}
         />

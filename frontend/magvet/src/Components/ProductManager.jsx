@@ -7,6 +7,7 @@ import {
 } from "recharts";
 import "./ProductManager.css";
 import { formatPrice } from "../utils/currency";
+import { getApiUrl, UPLOADS_URL } from "../config/api";
 
 const ProductManager = () => {
   const [products, setProducts] = useState([]);
@@ -24,7 +25,7 @@ const ProductManager = () => {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/products");
+      const res = await axios.get(getApiUrl("products"));
       setProducts(res.data);
     } catch (err) {
       console.error("Erreur lors du chargement des produits :", err);
@@ -34,7 +35,7 @@ const ProductManager = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Supprimer ce produit ?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/products/${id}`);
+      await axios.delete(getApiUrl(`products/${id}`));
       setProducts(products.filter((p) => p._id !== id));
     } catch (err) {
       console.error("Erreur lors de la suppression :", err);
@@ -161,7 +162,7 @@ const ProductManager = () => {
             <tr key={p._id}>
               <td>
                 <img
-                  src={`http://localhost:5000/uploads/${p.images?.[0] || p.imageUrl}`}
+                  src={`${UPLOADS_URL}/${p.images?.[0] || p.imageUrl}`}
                   alt={p.name}
                   className="thumbnail"
                 />

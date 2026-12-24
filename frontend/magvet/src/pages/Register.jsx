@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
+import { getApiUrl } from '../config/api';
 import './Auth.css';
 
 const Register = () => {
@@ -40,7 +41,7 @@ const Register = () => {
   const handleSubmit = async e => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/auth/register', form);
+      await axios.post(getApiUrl('auth/register'), form);
       alert('Inscription réussie');
       navigate("/login");
     } catch (err) {

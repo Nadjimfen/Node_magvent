@@ -7,8 +7,8 @@ const nodemailer = require('nodemailer');
 const transporter = nodemailer.createTransport({
   service: 'gmail', // ou autre: yahoo, outlook, etc.
   auth: {
-    user: 'tonadresse@gmail.com',
-    pass: 'motdepasseoumotdepasseapp',
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
   },
 });
 
@@ -19,7 +19,7 @@ router.post('/', async (req, res) => {
   try {
     await transporter.sendMail({
       from: email,
-      to: 'tonadresse@gmail.com',
+      to: process.env.SMTP_TO || process.env.SMTP_USER,
       subject: `Nouveau message de ${nom}`,
       text: message,
       html: `<p><strong>Nom:</strong> ${nom}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong><br>${message}</p>`,

@@ -1,4 +1,5 @@
 import React from "react";
+import { getApiUrl } from '../config/api';
 
 import {  useRef, useState} from 'react';
 import emailjs from '@emailjs/browser';
@@ -16,7 +17,7 @@ const Contact = () => {
 
   const handleContactSubmit = (e) => {
     e.preventDefault();
-    fetch('http://localhost:5000/api/contact', {
+    fetch(getApiUrl('contact'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(contactData),

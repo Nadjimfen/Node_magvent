@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { getApiUrl } from '../config/api';
 import ProductCard from '../Components/ProductCard';
 import './ProductDisplay.css';
 
@@ -7,7 +8,7 @@ const ProductDisplay = () => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/products')
+    axios.get(getApiUrl('products'))
       .then(res => setProducts(res.data))
       .catch(err => console.error("Erreur chargement produits :", err));
   }, []);

@@ -3,6 +3,7 @@ import { getProducts } from '../services/productService';
 import emailjs from '@emailjs/browser';
 import ProductCard from '../Components/ProductCard';
 import { AuthContext } from '../contexts/AuthContext';
+import { getApiUrl } from '../config/api';
 import './Home.css';
 
 const Home = () => {
@@ -41,7 +42,7 @@ const Home = () => {
     }
   
     try {
-      const res = await fetch('http://localhost:5000/api/cart', {
+      const res = await fetch(getApiUrl('cart'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

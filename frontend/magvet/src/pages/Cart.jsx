@@ -1,7 +1,8 @@
 
-import { useCart } from '../contexts/CartContext';
+import { useCart } from '../contexts/CartContext.js';
 import './Cart.css';
 import { formatPrice } from '../utils/currency';
+import { UPLOADS_URL } from '../config/api';
 
 const Cart = () => {
   const { cartItems, removeFromCart, user } = useCart();
@@ -32,7 +33,7 @@ const Cart = () => {
             {cartItems.map((item) => (
               <div key={item._id} className="cart-card">
                 <img
-                  src={`http://localhost:5000/uploads/${item.product.images?.[0] || item.product.imageUrl}`}
+                  src={`${UPLOADS_URL}/${item.product.images?.[0] || item.product.imageUrl}`}
                   alt={item.product.name}
                   className="cart-product-image"
                 />

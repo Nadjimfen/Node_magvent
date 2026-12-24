@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { getApiUrl } from '../config/api';
 import '../Components/AddProduct.css';
 
 const AddProduct = () => {
@@ -18,7 +19,7 @@ const AddProduct = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/categories')
+    axios.get(getApiUrl('categories'))
       .then((res) => setCategories(res.data))
       .catch((err) => console.error('Erreur chargement catégories :', err));
   }, []);
@@ -48,7 +49,7 @@ const AddProduct = () => {
     images.forEach((image) => data.append('images', image));
 
     try {
-      await axios.post('http://localhost:5000/api/products', data, {
+      await axios.post(getApiUrl('products'), data, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

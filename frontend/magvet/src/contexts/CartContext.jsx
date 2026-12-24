@@ -1,11 +1,11 @@
 
 
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { AuthContext } from "./AuthContext";
-
-export const CartContext = createContext();
+import { getApiUrl } from "../config/api";
+import { CartContext } from "./CartContext.js";
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
@@ -15,7 +15,7 @@ export const CartProvider = ({ children }) => {
   useEffect(() => {
     if (user?._id) {
       axios
-        .get(`http://localhost:5000/api/cart/${user._id}`)
+        .get(getApiUrl(`cart/${user._id}`))
         .then((res) => setCartItems(res.data.products || []))
         .catch((err) => {
           console.error("❌ Erreur chargement panier :", err);
@@ -26,8 +26,10 @@ export const CartProvider = ({ children }) => {
 
   // ➕ Ajouter au panier
   const addToCart = async (product) => {
+    if (!user?._id) return;
+
     try {
-      const res = await axios.post("http://localhost:5000/api/cart", {
+      const res = await axios.post(getApiUrl('cart'), {
         userId: user._id,
         product,
       });
@@ -40,9 +42,11 @@ export const CartProvider = ({ children }) => {
 
   // ➖ Supprimer du panier
   const removeFromCart = async (productId) => {
+    if (!user?._id) return;
+
     try {
       const res = await axios.delete(
-        `http://localhost:5000/api/cart/${user._id}/${productId}`
+        getApiUrl(`cart/${user._id}/${productId}`)
       );
 
       setCartItems(res.data.products || []);
@@ -60,5 +64,3 @@ export const CartProvider = ({ children }) => {
     
   );
 };
-
-export const useCart = () => useContext(CartContext);

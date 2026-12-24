@@ -5,7 +5,7 @@ import App from './App.jsx';
 import './index.css';
 import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from './pages/AuthContext.jsx';
-import { CartProvider } from './contexts/CartContext'; 
+import { CartProvider } from './contexts/CartContext.jsx'; 
 import Footer from './Components/Footer.jsx'
 import axios from 'axios';
 

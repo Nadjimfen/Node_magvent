@@ -6,6 +6,7 @@ import { FaTrash } from "react-icons/fa";
 import { AuthContext } from "../contexts/AuthContext";
 import "./UserManager.css";
 import { formatPrice } from "../utils/currency";
+import { getApiUrl } from "../config/api";
 
 const UserManager = () => {
   const { user } = useContext(AuthContext);
@@ -13,7 +14,7 @@ const UserManager = () => {
   const [logs, setLogs] = useState([]);
 //////////////
 useEffect(() => {
-  axios.get("http://localhost:5000/api/cartlogs")
+  axios.get(getApiUrl("cartlogs"))
     .then(res => {
       console.log("📦 logs récupérés :", res.data);
       setLogs(res.data);
@@ -29,7 +30,7 @@ useEffect(() => {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/auth/users");
+      const res = await axios.get(getApiUrl("auth/users"));
       setUsers(res.data);
     } catch (err) {
       console.error("Erreur lors du chargement des utilisateurs :", err);
@@ -39,7 +40,7 @@ useEffect(() => {
   const handleDelete = async (id) => {
     if (!window.confirm("Supprimer cet utilisateur ?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/auth/users/${id}`);
+      await axios.delete(getApiUrl(`auth/users/${id}`));
       setUsers(users.filter((u) => u._id !== id));
     } catch (err) {
       console.error("Erreur lors de la suppression :", err);
@@ -49,7 +50,7 @@ useEffect(() => {
     if (!window.confirm("Supprimer ce log ?")) return;
     console.log("🧾 Suppression du log avec ID :", id); // debug ici
     try {
-      await axios.delete(`http://localhost:5000/api/cartlogs/${id}`);
+      await axios.delete(getApiUrl(`cartlogs/${id}`));
       setLogs((prev) => prev.filter((log) => log._id !== id));
     } catch (err) {
       console.error("Erreur lors de la suppression du log :", err);
