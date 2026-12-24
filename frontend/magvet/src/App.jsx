@@ -18,6 +18,7 @@ import Product from './Components/ProductDisplay';
 import EditProduct from './pages/EditProduct';
 import CategoryManager from './Components/CategoryManager';
 import ProtectedRoute from './Components/ProtectedRoute';
+import AdminCarts from './Components/AdminCarts';
 
 
 <Routes>
@@ -53,6 +54,7 @@ function App() {
         <Route path="/admin/products" element={<ProtectedRoute role="admin"><ProductManager /></ProtectedRoute>} />
         <Route path="/admin/users" element={<ProtectedRoute role="admin"><UserManager /></ProtectedRoute>} />
         <Route path="/admin/categories" element={<ProtectedRoute role="admin"><CategoryManager /></ProtectedRoute>} />
+        <Route path="/admin/carts" element={<ProtectedRoute role="admin"><AdminCarts /></ProtectedRoute>} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/contacts" element={<Contact />} />
         <Route path="/edit-product/:id" element={<ProtectedRoute role="admin"><EditProduct /></ProtectedRoute>} />

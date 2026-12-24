@@ -338,6 +338,26 @@ html[data-theme="dark"] .category-table td {
   border-color: #374151;
 }
 
+html[data-theme="dark"] .admin-carts h2,
+html[data-theme="dark"] .admin-carts-status,
+html[data-theme="dark"] .admin-cart-header h3,
+html[data-theme="dark"] .admin-cart-header p,
+html[data-theme="dark"] .admin-cart-item,
+html[data-theme="dark"] .admin-cart-item strong,
+html[data-theme="dark"] .admin-cart-item span {
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] .admin-cart-card {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .admin-cart-item {
+  background: #111827;
+}
+
 .product-image-thumbnails {
   display: flex;
   gap: 6px;

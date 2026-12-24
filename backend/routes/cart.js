@@ -2,6 +2,34 @@ const express = require('express');
 const router = express.Router();
 const CartItem = require('../models/CartItem');
 const Product = require('../models/Product'); // ✅ importer Product
+const User = require('../models/User');
+const { authenticate, requireAdmin } = require('../middleware/authMiddleware');
+
+// GET /api/cart/admin/all - Tous les paniers regroupés par utilisateur
+router.get('/admin/all', authenticate, requireAdmin, async (req, res) => {
+  try {
+    const items = await CartItem.find();
+    const userIds = [...new Set(items.map((item) => item.userId).filter(Boolean))];
+    const users = await User.find({ _id: { $in: userIds } }, '-password');
+    const usersById = new Map(users.map((user) => [String(user._id), user]));
+
+    const cartsByUser = new Map();
+
+    items.forEach((item) => {
+      if (!cartsByUser.has(item.userId)) {
+        cartsByUser.set(item.userId, {
+          user: usersById.get(item.userId) || null,
+          items: [],
+        });
+      }
+      cartsByUser.get(item.userId).items.push(item);
+    });
+
+    res.json([...cartsByUser.values()]);
+  } catch (error) {
+    res.status(500).json({ message: 'Erreur chargement des paniers', error: error.message });
+  }
+});
 
 // POST /api/cart - Ajouter un produit au panier + diminuer la quantité
 router.post('/', async (req, res) => {

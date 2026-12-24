@@ -3,7 +3,7 @@
 import React, { useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import { Navigate, useNavigate } from "react-router-dom";
-import { FaBoxOpen, FaUsers, FaTags } from "react-icons/fa";
+import { FaBoxOpen, FaUsers, FaTags, FaShoppingCart } from "react-icons/fa";
 import "./Admin.css"; // Assure-toi de créer ce fichier CSS
 
 const Admin = () => {
@@ -31,6 +31,10 @@ const Admin = () => {
         <div className="admin-card" onClick={() => navigate("/admin/categories")}>
           <FaTags size={32} />
           <p>Gérer les catégories</p>
+        </div>
+        <div className="admin-card" onClick={() => navigate("/admin/carts")}>
+          <FaShoppingCart size={32} />
+          <p>Voir les paniers</p>
         </div>
       </div>
     </div>
