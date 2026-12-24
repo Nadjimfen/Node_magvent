@@ -1,0 +1,105 @@
+import { useContext, useState } from 'react';
+import { AuthContext } from '../contexts/AuthContext';
+import { toast } from 'react-toastify';
+import axios from 'axios'; // 🔴 AJOUTE CECI EN HAUT
+import { formatPrice } from '../utils/currency';
+
+const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier" }) => {
+  const { user } = useContext(AuthContext);
+  const productImages = product.images?.length
+    ? product.images
+    : (product.imageUrl ? [product.imageUrl] : []);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  const handleClick = () => {
+    if (!user) {
+      alert("Utilisateur non connecté !");
+      return;
+    }
+    if (user) {
+      // Enregistrer l’ajout côté admin
+      axios.post("http://localhost:5000/api/cartlog", {
+  userId: user._id,
+  productId: product._id,
+  quantity: 1,
+});
+
+    }
+    
+
+    if (onButtonClick) {
+      onButtonClick(product);
+     }// else {
+    //   addToCart(product);
+    // }
+
+    toast.success(`${product.name} ajouté au panier ✅`);
+  };
+
+  const isOutOfStock = product.quantite <= 0;
+
+  return (
+    <div className="product-card">
+      <img
+        src={`http://localhost:5000/uploads/${productImages[activeImageIndex] || product.imageUrl}`}
+        alt={product.name}
+        className="product-image"
+      />
+      {productImages.length > 1 && (
+        <div className="product-image-thumbnails">
+          {productImages.map((imageName, index) => (
+            <button
+              type="button"
+              key={imageName}
+              className={index === activeImageIndex ? 'active' : ''}
+              onClick={() => setActiveImageIndex(index)}
+              aria-label={`Afficher l'image ${index + 1}`}
+            >
+              <img
+                src={`http://localhost:5000/uploads/${imageName}`}
+                alt=""
+              />
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="product-details">
+        <h2 className="product-name">{product.name}</h2>
+        <p className="product-description">{product.description}</p>
+
+        <div className="product-footer">
+          <span className="product-price">{formatPrice(product.price, product.currency)}</span>
+          <span className="product-meta">
+            {product.size} | {product.category} | {product.gender}
+          </span>
+        </div>
+
+        <p className={`product-stock ${isOutOfStock ? 'text-red-600' : 'text-green-600'}`}>
+          {isOutOfStock
+            ? 'Rupture de stock'
+            : `Quantité disponible : ${product.quantite}`}
+        </p>
+
+        <button
+          className="add-to-cart-btn"
+          onClick={handleClick}
+          disabled={isOutOfStock}
+          style={{
+            backgroundColor: isOutOfStock ? '#ccc' : '#007bff',
+            color: '#fff',
+            border: 'none',
+            padding: '0.5rem 1rem',
+            borderRadius: '8px',
+            fontWeight: 'bold',
+            marginTop: '1rem',
+            cursor: isOutOfStock ? 'not-allowed' : 'pointer',
+          }}
+        >
+          {buttonLabel}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default ProductCard;

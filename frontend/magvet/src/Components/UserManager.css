@@ -1,0 +1,53 @@
+.user-manager {
+  padding: 2rem;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.user-table th,
+.user-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.action-icon {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.action-icon.delete {
+  color: #dc3545;
+}
+
+/* ✅ Responsive styles */
+@media (max-width: 768px) {
+  .user-manager {
+    padding: 1rem;
+  }
+
+  .user-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .user-table table {
+    width: 700px; /* largeur minimum pour conserver lisibilité */
+  }
+
+  .user-table th,
+  .user-table td {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .action-icon {
+    font-size: 16px;
+  }
+}

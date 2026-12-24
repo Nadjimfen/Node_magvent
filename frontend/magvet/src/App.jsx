@@ -1,0 +1,67 @@
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import Home from './pages/Home';
+import ProductList from './pages/ProductList';
+import AddProduct from './Components/AddProduct';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Header from './Components/Header';
+import Admin from './pages/Admin';
+import UserManager from './Components/UserManager';
+import ProductManager from './Components/ProductManager';
+import Cart from './pages/Cart';
+import Services from "./Components/Services";
+import Contact from "./Components/Contact";
+import Product from './Components/ProductDisplay';
+import EditProduct from './pages/EditProduct';
+import CategoryManager from './Components/CategoryManager';
+import ProtectedRoute from './Components/ProtectedRoute';
+
+
+<Routes>
+  {/* Autres routes */}
+  <Route path="/edit-product/:id" element={<EditProduct />} />
+</Routes>
+
+
+function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    document.title = 'MyChop';
+    const currentRoute = `${location.pathname}${location.search}${location.hash}`;
+    sessionStorage.setItem('lastRoute', currentRoute);
+    window.history.replaceState({}, '', '/');
+  }, [location]);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header global */}
+      <Header />
+
+      {/* Routes principales */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/service" element={<Services />} />
+        <Route path="/products" element={<ProductList />} />
+        <Route path="/add-product" element={<ProtectedRoute role="admin"><AddProduct /></ProtectedRoute>} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/admin" element={<ProtectedRoute role="admin"><Admin /></ProtectedRoute>} />
+        <Route path="/admin/products" element={<ProtectedRoute role="admin"><ProductManager /></ProtectedRoute>} />
+        <Route path="/admin/users" element={<ProtectedRoute role="admin"><UserManager /></ProtectedRoute>} />
+        <Route path="/admin/categories" element={<ProtectedRoute role="admin"><CategoryManager /></ProtectedRoute>} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/contacts" element={<Contact />} />
+        <Route path="/edit-product/:id" element={<ProtectedRoute role="admin"><EditProduct /></ProtectedRoute>} />
+      </Routes>
+
+      {/* ✅ DOIT être en dehors de <Routes> */}
+      <ToastContainer position="top-right" autoClose={2000} />
+    </div>
+  );
+}
+
+export default App;

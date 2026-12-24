@@ -1,0 +1,238 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #191414;
+    padding: 15px 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-family: sans-serif;
+  }
+  
+  .logo a {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #007acc;
+  }
+  
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .hamburger-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+  }
+
+  .header-tools,
+  .language-control {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-tools {
+    gap: 8px;
+  }
+
+  .language-control {
+    gap: 6px;
+    color: #e5e7eb;
+  }
+
+  .language-select,
+  .theme-btn {
+    border: 1px solid #6b7280;
+    border-radius: 8px;
+    background: #111827;
+    color: white;
+  }
+
+  .language-select {
+    height: 38px;
+    padding: 0 6px;
+    cursor: pointer;
+  }
+
+  .theme-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  
+  .nav a {
+    text-decoration: none;
+    color: #e5e7eb;
+    font-size: 16px;
+    transition: color 0.2s;
+  }
+  
+  .nav a:hover {
+    color: #007acc;
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .user-icon {
+    font-size: 20px;
+    color: #007acc;
+  }
+  
+  .username {
+    font-weight: 500;
+    color: aqua;
+  }
+  
+  .logout-btn {
+    min-height: 38px;
+    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: 1px solid #f87171;
+    border-radius: 999px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  
+  .logout-btn:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.38);
+    transform: translateY(-1px);
+  }
+
+  .logout-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+  }
+
+  .logout-btn:focus-visible {
+    outline: 3px solid rgba(248, 113, 113, 0.45);
+    outline-offset: 3px;
+  }
+  .category-select {
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+  
+  .category-select:hover,
+  .category-select:focus {
+    border-color: #10b981; /* vert */
+  }
+  .cart-badge-inline {
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 4px;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 6px;
+    font-weight: bold;
+  }
+  
+  @media (max-width: 768px) {
+  .header {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background-color: #191414;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  .user-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .logo a {
+    font-size: 20px;
+  }
+
+  .category-select {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .logout-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .header-tools {
+    width: 100%;
+  }
+}
+
+html[data-theme="dark"] body {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] .header {
+  background-color: #0f172a;
+}
+
+html[data-theme="dark"] .category-select {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  border-color: #4b5563;
+}
+  
+  
