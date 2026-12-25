@@ -15,6 +15,13 @@ html[dir="rtl"] .order-card-header {
   direction: rtl;
 }
 
+#hero,
+#services,
+#produits,
+#contact {
+  scroll-margin-top: 24px;
+}
+
 :root {
   color-scheme: light;
 }

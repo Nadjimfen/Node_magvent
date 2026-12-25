@@ -41,11 +41,36 @@ function App() {
     sessionStorage.setItem('lastRoute', currentRoute);
 
     if (location.hash) {
-      window.setTimeout(() => {
-        document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
+      const scrollToHash = () => {
+        const target = document.querySelector(location.hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+
+      const frame = window.requestAnimationFrame(scrollToHash);
+      const timers = [100, 300, 600].map((delay) =>
+        window.setTimeout(scrollToHash, delay)
+      );
+
+      return () => {
+        window.cancelAnimationFrame(frame);
+        timers.forEach((timer) => window.clearTimeout(timer));
+      };
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const scrollToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
+      const frame = window.requestAnimationFrame(scrollToTop);
+      const timers = [100, 300, 600].map((delay) =>
+        window.setTimeout(scrollToTop, delay)
+      );
+
+      return () => {
+        window.cancelAnimationFrame(frame);
+        timers.forEach((timer) => window.clearTimeout(timer));
+      };
     }
   }, [location]);
 

@@ -35,8 +35,8 @@ const Footer = () => {
           <ul className="footer-links">
             <li><Link to="/">{t('home')}</Link></li>
             <li><Link to="/products">{t('products')}</Link></li>
-            <li><Link to="/#services">{t('services')}</Link></li>
-            <li><Link to="/#produits">{t('products')}</Link></li>
+            <li><Link to={{ pathname: '/', hash: '#services' }}>{t('services')}</Link></li>
+            <li><Link to={{ pathname: '/', hash: '#produits' }}>{t('products')}</Link></li>
             <li><Link to="/contacts">{t('contact')}</Link></li>
             {user?.role === 'user' && <li><Link to="/cart">{t('myCart')}</Link></li>}
             {user?.role === 'admin' && <li><Link to="/admin">{t('admin')}</Link></li>}
