@@ -6,12 +6,15 @@ import { useCart } from '../contexts/CartContext';
 import { getApiUrl, UPLOADS_URL } from '../config/api';
 import { formatPrice } from '../utils/currency';
 import CheckoutProgress from '../Components/CheckoutProgress';
+import PrintInvoice from '../Components/PrintInvoice';
+import { useLanguage } from '../contexts/LanguageContext';
 import './Checkout.css';
 
 const CHECKOUT_KEY = 'checkoutDraft';
 
 const Checkout = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const { user, openAuthModal } = useContext(AuthContext);
   const { cartItems } = useCart();
   const [step, setStep] = useState(1);
@@ -116,16 +119,22 @@ const Checkout = () => {
         <CheckoutProgress step={6} />
         <section className="checkout-card checkout-success">
           <div className="checkout-success-icon" aria-hidden="true">✓</div>
-          <h1>Commande confirmée</h1>
-          <p>Votre numéro de commande est</p>
+          <h1>{t('orderConfirmed')}</h1>
+          <p>{t('orderNumberLabel')}</p>
           <strong className="order-number">{confirmedOrder.orderNumber}</strong>
-          <p>Numéro de facture : {confirmedOrder.invoiceNumber}</p>
+          <p>{t('invoiceNumber')} : {confirmedOrder.invoiceNumber}</p>
           <div className="checkout-actions">
             <button type="button" className="checkout-primary" onClick={() => window.print()}>
-              Imprimer la facture
+              {t('printInvoice')}
             </button>
-            <Link className="checkout-secondary" to="/mes-commandes">Voir mes commandes</Link>
+            <Link className="checkout-secondary" to="/mes-commandes">{t('viewMyOrders')}</Link>
           </div>
+          <PrintInvoice
+            order={confirmedOrder}
+            customerName={user?.username}
+            seller={commerce.seller}
+            printActive
+          />
         </section>
       </main>
     );
@@ -139,9 +148,9 @@ const Checkout = () => {
 
       {step === 1 && (
         <section className="checkout-card">
-          <h1>Votre panier</h1>
+          <h1>{t('myCartTitle')}</h1>
           {cartItems.length === 0 ? (
-            <p>Votre panier est vide.</p>
+            <p>{t('emptyCart')}</p>
           ) : cartItems.map((item) => (
             <article className="checkout-cart-item" key={item._id}>
               <img
@@ -150,19 +159,19 @@ const Checkout = () => {
               />
               <div>
                 <h2>{item.product?.name}</h2>
-                <p>Taille : {item.product?.size || 'Non spécifiée'} · Quantité : {item.quantity || 1}</p>
+                <p>{t('size')} : {item.product?.size || t('unspecified')} · {t('quantity')} : {item.quantity || 1}</p>
                 <strong>{formatPrice(item.product?.price * (item.quantity || 1), item.product?.currency)}</strong>
               </div>
             </article>
           ))}
           <div className="checkout-totals">
-            <span>Sous-total</span><strong>{formatPrice(subtotal, 'DZD')}</strong>
+            <span>{t('subtotal') || 'Sous-total'}</span><strong>{formatPrice(subtotal, 'DZD')}</strong>
           </div>
           {invalidCurrency && <p className="checkout-error">Tous les produits doivent être au prix en dinars algériens.</p>}
           <div className="checkout-actions">
-            <button type="button" className="checkout-secondary" onClick={() => navigate('/cart')}>Modifier le panier</button>
+            <button type="button" className="checkout-secondary" onClick={() => navigate('/cart')}>{t('editCart')}</button>
             <button type="button" className="checkout-primary" disabled={!cartItems.length || invalidCurrency} onClick={() => setStep(user ? 3 : 2)}>
-              Continuer
+              {t('continueText')}
             </button>
           </div>
         </section>
@@ -170,24 +179,24 @@ const Checkout = () => {
 
       {step === 2 && (
         <section className="checkout-card checkout-auth">
-          <h1>Connexion ou inscription</h1>
-          <p>Connectez-vous ou créez votre compte pour continuer. Votre panier est conservé.</p>
+          <h1>{t('loginOrSignup')}</h1>
+          <p>{t('loginSignupText')}</p>
           <button type="button" className="checkout-primary" onClick={() => openAuthModal('login')}>
-            Se connecter / S’inscrire
+            {t('auth')}
           </button>
         </section>
       )}
 
       {step === 3 && (
         <section className="checkout-card">
-          <h1>Adresse et livraison</h1>
+          <h1>{t('deliveryAddress')}</h1>
           <div className="checkout-address-grid">
             {[
-              ['rue', 'Rue'],
-              ['numero', 'Numéro'],
-              ['ville', 'Ville'],
-              ['codePostal', 'Code postal'],
-              ['pays', 'Pays']
+              ['rue', t('street')],
+              ['numero', t('number')],
+              ['ville', t('city')],
+              ['codePostal', t('postalCode')],
+              ['pays', t('country')]
             ].map(([field, label]) => (
               <label key={field}>
                 <span>{label}</span>
@@ -199,78 +208,91 @@ const Checkout = () => {
             ))}
           </div>
           <div className="delivery-summary">
-            <strong>Livraison standard</strong>
-            <span>Délai : {commerce.delivery?.delay}</span>
-            <span>Frais : {formatPrice(deliveryFee, 'DZD')}</span>
+            <strong>{t('standardDelivery')}</strong>
+            <span>{t('delay')} : {commerce.delivery?.delay}</span>
+            <span>{t('fees')} : {formatPrice(deliveryFee, 'DZD')}</span>
           </div>
           <div className="checkout-actions">
-            <button type="button" className="checkout-secondary" onClick={goBack}>Retour</button>
-            <button type="button" className="checkout-primary" disabled={missingAddress} onClick={() => setStep(4)}>Continuer</button>
+            <button type="button" className="checkout-secondary" onClick={goBack}>{t('back')}</button>
+            <button type="button" className="checkout-primary" disabled={missingAddress} onClick={() => setStep(4)}>{t('continueText')}</button>
           </div>
         </section>
       )}
 
       {step === 4 && (
         <section className="checkout-card">
-          <h1>Paiement</h1>
+          <h1>{t('payment')}</h1>
           <div className="payment-options">
             {[
-              ['livraison', 'Paiement à la livraison'],
-              ['CIB', 'Carte CIB'],
-              ['Edahabia', 'Carte Edahabia']
-            ].map(([value, label]) => (
-              <label key={value} className={paymentMethod === value ? 'selected' : ''}>
-                <input type="radio" name="payment" value={value} checked={paymentMethod === value} onChange={() => setPaymentMethod(value)} />
+              ['livraison', t('paymentOnDelivery'), false],
+              ['CIB', t('cibCard'), true],
+              ['Edahabia', t('edahabiaCard'), true]
+            ].map(([value, label, disabled]) => (
+              <label
+                key={value}
+                className={`${paymentMethod === value ? 'selected' : ''} ${disabled ? 'payment-disabled' : ''}`}
+                aria-disabled={disabled}
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  value={value}
+                  checked={paymentMethod === value}
+                  onChange={() => setPaymentMethod(value)}
+                  disabled={disabled}
+                />
                 <span>{label}</span>
+                {disabled && <small>{t('soonAvailable')}</small>}
               </label>
             ))}
           </div>
-          {paymentMethod !== 'livraison' && (
-            <p className="checkout-warning">
-              Paiement en ligne non configuré. Cette option nécessite un prestataire CIB/Edahabia avec validation serveur et webhook.
+          <aside className="payment-unavailable" role="status" aria-live="polite">
+            <strong>{t('paymentNoticeTitle')}</strong>
+            <p>
+              {t('paymentNotice')}
             </p>
-          )}
+          </aside>
           <div className="checkout-actions">
-            <button type="button" className="checkout-secondary" onClick={goBack}>Retour</button>
-            <button type="button" className="checkout-primary" onClick={() => setStep(5)}>Vérifier la commande</button>
+            <button type="button" className="checkout-secondary" onClick={goBack}>{t('back')}</button>
+            <button type="button" className="checkout-primary" onClick={() => setStep(5)}>{t('verifyOrder')}</button>
           </div>
         </section>
       )}
 
       {step === 5 && (
         <section className="checkout-card">
-          <h1>Vérification</h1>
+          <h1>{t('verify')}</h1>
           <div className="checkout-recap-grid">
             <div>
-              <h2>Produits</h2>
+              <h2>{t('productsLabel')}</h2>
               {cartItems.map((item) => (
                 <p key={item._id}>{item.quantity || 1} × {item.product?.name} — {formatPrice(item.product?.price * (item.quantity || 1), 'DZD')}</p>
               ))}
             </div>
             <div>
-              <h2>Livraison</h2>
+              <h2>{t('deliveryAddress')}</h2>
               <p>{address.numero} {address.rue}</p>
               <p>{address.ville}, {address.codePostal}, {address.pays}</p>
               <p>{commerce.delivery?.delay} · {formatPrice(deliveryFee, 'DZD')}</p>
             </div>
             <div>
-              <h2>Paiement</h2>
+              <h2>{t('payment')}</h2>
               <p>{paymentMethod}</p>
             </div>
           </div>
           <div className="checkout-totals">
-            <span>Total TTC</span><strong>{formatPrice(total, 'DZD')}</strong>
+            <span>{t('totalTtc')}</span><strong>{formatPrice(total, 'DZD')}</strong>
           </div>
           <label className="checkout-terms">
             <input type="checkbox" checked={acceptedTerms} onChange={(event) => setAcceptedTerms(event.target.checked)} />
             <span>
-              J’ai lu et j’accepte les <Link to="/conditions-dachat" target="_blank">conditions d’achat</Link>.
+              {t('acceptTerms')} <Link to="/conditions-dachat" target="_blank">{t('terms')}</Link>.
             </span>
           </label>
           <div className="checkout-actions">
-            <button type="button" className="checkout-secondary" onClick={goBack}>Retour</button>
+            <button type="button" className="checkout-secondary" onClick={goBack}>{t('back')}</button>
             <button type="button" className="checkout-primary" disabled={!acceptedTerms || submitting} onClick={submitOrder}>
-              {submitting ? 'Confirmation…' : 'Confirmer la commande'}
+              {submitting ? t('confirming') : t('confirmOrder')}
             </button>
           </div>
         </section>

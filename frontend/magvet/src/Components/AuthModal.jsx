@@ -14,6 +14,7 @@ import {
 import { AuthContext } from '../contexts/AuthContext';
 import { getApiUrl } from '../config/api';
 import './AuthModal.css';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const emptyRegister = {
   username: '',
@@ -34,6 +35,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false }) => {
   const navigate = useNavigate();
+  const { t, language } = useLanguage();
   const { login, authModal, closeAuthModal } = useContext(AuthContext);
   const [tab, setTab] = useState(initialTab);
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
@@ -246,7 +248,7 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
             className={tab === 'login' ? 'active' : ''}
             onClick={() => switchTab('login')}
           >
-            Connexion
+            {language === 'en' ? 'Sign in' : language === 'ar' ? 'تسجيل الدخول' : 'Connexion'}
           </button>
           <button
             type="button"
@@ -255,11 +257,11 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
             className={tab === 'register' ? 'active' : ''}
             onClick={() => switchTab('register')}
           >
-            Inscription
+            {language === 'en' ? 'Sign up' : language === 'ar' ? 'إنشاء حساب' : 'Inscription'}
           </button>
         </div>
 
-        <h2 id="auth-title">{tab === 'login' ? 'Bienvenue' : 'Créer votre compte'}</h2>
+        <h2 id="auth-title">{tab === 'login' ? t('welcome') : (language === 'en' ? 'Create your account' : language === 'ar' ? 'إنشاء حسابك' : 'Créer votre compte')}</h2>
 
         <div className="auth-form-stage">
           {tab === 'login' ? (

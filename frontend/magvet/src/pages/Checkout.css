@@ -180,6 +180,50 @@
   background: #eff6ff;
 }
 
+.payment-options label {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.payment-options label.payment-disabled {
+  cursor: not-allowed;
+  background: #f1f5f9;
+  border-color: #dbe3ec;
+  color: #64748b;
+  opacity: 0.78;
+}
+
+.payment-options label.payment-disabled input {
+  cursor: not-allowed;
+}
+
+.payment-options label small {
+  width: 100%;
+  margin-left: 24px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.payment-unavailable {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.payment-unavailable strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #78350f;
+}
+
+.payment-unavailable p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 .checkout-warning,
 .checkout-error {
   padding: 10px 12px;

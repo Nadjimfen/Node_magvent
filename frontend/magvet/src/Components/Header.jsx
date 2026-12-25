@@ -6,6 +6,7 @@ import { useCart } from '../contexts/CartContext.js';
 import axios from 'axios';
 import { getApiUrl } from '../config/api';
 import './Header.css'; 
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Header = () => {
   const { user, logout, openAuthModal } = useContext(AuthContext);
@@ -13,7 +14,7 @@ const Header = () => {
   const { cartItems } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
-  const [language, setLanguage] = useState(() => localStorage.getItem("language") || "fr");
+  const { language, setLanguage, t } = useLanguage();
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
@@ -32,29 +33,18 @@ const Header = () => {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-    localStorage.setItem("language", language);
-  }, [language]);
-
   const labels = {
-    fr: {
-      products: "Produits", contact: "Contact", services: "Nos Services",
-      category: "Categorie", cart: "Panier", add: "Ajouter", admin: "Espace Admin",
-      logout: "Deconnexion", auth: "Se connecter / S'inscrire", orders: "Mes commandes"
-    },
-    en: {
-      products: "Products", contact: "Contact", services: "Our Services",
-      category: "Category", cart: "Cart", add: "Add", admin: "Admin Area",
-      logout: "Logout", auth: "Sign in / Sign up", orders: "My orders"
-    },
-    ar: {
-      products: "المنتجات", contact: "اتصل بنا", services: "خدماتنا",
-      category: "الفئة", cart: "السلة", add: "إضافة", admin: "مساحة المدير",
-      logout: "تسجيل الخروج", auth: "تسجيل الدخول / إنشاء حساب", orders: "طلباتي"
-    }
-  }[language];
+    products: t('products'),
+    contact: t('contact'),
+    services: t('services'),
+    category: t('category'),
+    cart: t('cart'),
+    add: t('add'),
+    admin: t('admin'),
+    logout: t('logout'),
+    auth: t('auth'),
+    orders: t('orders')
+  };
 
   const handleLogout = () => {
     logout();

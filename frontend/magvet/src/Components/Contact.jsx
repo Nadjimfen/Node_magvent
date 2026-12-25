@@ -1,9 +1,8 @@
-import React from "react";
-import { getApiUrl } from '../config/api';
-
 import {  useRef, useState} from 'react';
 import emailjs from '@emailjs/browser';
+import { useLanguage } from '../contexts/LanguageContext';
 const Contact = () => {
+    const { t } = useLanguage();
     const formRef = useRef();
     const [contactData, setContactData] = useState({
         name: '',
@@ -13,28 +12,6 @@ const Contact = () => {
   const handleContactChange = (e) => {
     const { name, value } = e.target;
     setContactData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleContactSubmit = (e) => {
-    e.preventDefault();
-    fetch(getApiUrl('contact'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(contactData),
-    })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          alert('Message envoyé avec succès !');
-          setContactData({ name: '', email: '', message: '' });
-        } else {
-          alert('Erreur lors de l’envoi.');
-        }
-      })
-      .catch(error => {
-        console.error('Erreur :', error);
-        alert('Erreur réseau.');
-      });
   };
 
   // 📧 EmailJS
@@ -47,24 +24,24 @@ const Contact = () => {
       'pGDJ1V5zuo-oRgc9n'
     ).then(
       () => {
-        alert('Message envoyé avec succès !');
+        alert(t('messageSent'));
         formRef.current.reset();
       },
       (error) => {
         console.error(error.text);
-        alert("Erreur lors de l'envoi.");
+        alert(t('sendError'));
       }
     );
   };
 
     return (
         <section id="contact" className="contact-section">
-        <h2>Contactez-nous</h2>
+        <h2>{t('contactUs')}</h2>
         <form ref={formRef} onSubmit={sendEmail} className="contact-form">
           <input
             type="text"
             name="name"
-            placeholder="Votre nom"
+            placeholder={t('yourName')}
             required
             value={contactData.nom}
             onChange={handleContactChange}
@@ -72,20 +49,20 @@ const Contact = () => {
           <input
             type="email"
             name="email"
-            placeholder="Votre email"
+            placeholder={t('yourEmail')}
             required
             value={contactData.email}
             onChange={handleContactChange}
           />
           <textarea
             name="message"
-            placeholder="Votre message"
+            placeholder={t('yourMessage')}
             rows="5"
             required
             value={contactData.message}
             onChange={handleContactChange}
           />
-          <button type="submit">Envoyer</button>
+          <button type="submit">{t('send')}</button>
         </form>
       </section>
     );

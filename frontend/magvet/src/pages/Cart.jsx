@@ -4,10 +4,12 @@ import './Cart.css';
 import { formatPrice } from '../utils/currency';
 import { UPLOADS_URL } from '../config/api';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Cart = () => {
   const { cartItems, removeFromCart, user } = useCart();
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const totalQuantity = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
   const totalsByCurrency = cartItems.reduce((totals, item) => {
@@ -25,10 +27,10 @@ const Cart = () => {
 
   return (
     <div className="cart-page">
-      <h2>🛒 Mon Panier</h2>
+      <h2>🛒 {t('myCartTitle')}</h2>
 
       {cartItems.length === 0 ? (
-        <p>Votre panier est vide.</p>
+        <p>{t('emptyCart')}</p>
       ) : (
         <>
           <div className="products-grid">
@@ -43,10 +45,10 @@ const Cart = () => {
                   <h3>{item.product.name}</h3>
                   <p>{item.product.description}</p>
                   <p>Prix : {formatPrice(item.product.price, item.product.currency)}</p>
-                  <p>Taille : {item.product.size || 'Non spécifiée'}</p>
-                  <p>Quantité : {item.quantity || 1}</p>
+                  <p>{t('size')} : {item.product.size || t('unspecified')}</p>
+                  <p>{t('quantity')} : {item.quantity || 1}</p>
                   <button className="btn" onClick={() => removeFromCart(item.product._id)}>
-                    🗑️ Retirer
+                    🗑️ {t('remove')}
                   </button>
                 </div>
               </div>
@@ -59,15 +61,15 @@ const Cart = () => {
               <strong>MYCHOP</strong>
               <span>Magasin de vêtements</span>
             </div>
-            <h3>🧾 Ticket de Commande</h3>
-            <p>Nom : {user?.username}</p>
+            <h3>🧾 {t('ticket')}</h3>
+            <p>{t('name')} : {user?.username}</p>
             {user?.adresse ? (
   <div>
     {user.adresse.numero} {user.adresse.rue},<br />
     {user.adresse.ville}, {user.adresse.codePostal}, {user.adresse.pays}
   </div>
 ) : (
-  <p><em>Adresse non disponible</em></p>
+  <p><em>{t('addressUnavailable')}</em></p>
 )}    
             <ul>
               {cartItems.map((item) => (
@@ -77,17 +79,17 @@ const Cart = () => {
                 </li>
               ))}
             </ul>
-            <p><strong>Total Produits :</strong> {totalQuantity}</p>
+            <p><strong>{t('totalProducts')} :</strong> {totalQuantity}</p>
             {Object.entries(totalsByCurrency).map(([currency, total]) => (
               <p key={currency}>
-                <strong>Total Prix ({currency}) :</strong> {formatPrice(total, currency)}
+                <strong>{t('totalPrice')} ({currency}) :</strong> {formatPrice(total, currency)}
               </p>
             ))}
             <button className="btn print-btn" onClick={handlePrint}>
-              🖨️ Imprimer le ticket
+              🖨️ {t('printTicket')}
             </button>
             <button className="btn checkout-btn" onClick={() => navigate('/checkout')}>
-              Continuer la commande
+              {t('continueOrder')}
             </button>
           </div>
         </>

@@ -6,9 +6,11 @@ import './ProductList.css';
 import { useCart } from '../contexts/CartContext.js';
 import { AuthContext } from '../contexts/AuthContext';
 import { getApiUrl } from '../config/api';
+import { useLanguage } from '../contexts/LanguageContext';
 
 
 const ProductList = () => {
+  const { t } = useLanguage();
   const [products, setProducts] = useState([]);
   const { addToCart } = useCart();
   const location = useLocation(); // ✅ Pour lire les query params
@@ -59,16 +61,16 @@ const ProductList = () => {
 
   return (
     <div className="product-list-container">
-      <h1 className="product-list-title">Nos Produits</h1>
+      <h1 className="product-list-title">{t('products')}</h1>
       {products.length === 0 ? (
-        <p>Aucun produit trouvé.</p>
+        <p>{t('noResults')}</p>
       ) : (
         <div className="product-grid">
           {products.map((product) => (
             <ProductCard
               key={product._id}
               product={product}
-              buttonLabel="Ajouter au panier"
+              buttonLabel={t('addToCart')}
               onButtonClick={handleAddToCart}
             />
           ))}

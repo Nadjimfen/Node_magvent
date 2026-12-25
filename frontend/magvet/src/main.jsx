@@ -8,6 +8,7 @@ import { AuthProvider } from './pages/AuthContext.jsx';
 import { CartProvider } from './contexts/CartContext.jsx'; 
 import Footer from './Components/Footer.jsx'
 import axios from 'axios';
+import { LanguageProvider } from './contexts/LanguageContext.jsx';
 
 const token = localStorage.getItem('token') || sessionStorage.getItem('token');
 if (token) {
@@ -20,13 +21,14 @@ window.history.replaceState({}, '', '/');
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <MemoryRouter initialEntries={[savedRoute]}>
-    <AuthProvider> {/* ✅ DOIT être tout en haut */}
-      <CartProvider>
-      <App />
-      <Footer/>
-       
-      </CartProvider>
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <CartProvider>
+          <App />
+          <Footer />
+        </CartProvider>
+      </AuthProvider>
+    </LanguageProvider>
     </MemoryRouter>
   </React.StrictMode>
 );

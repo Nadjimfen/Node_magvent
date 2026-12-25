@@ -4,9 +4,11 @@ import { toast } from 'react-toastify';
 import axios from 'axios'; // 🔴 AJOUTE CECI EN HAUT
 import { getApiUrl, UPLOADS_URL } from '../config/api'; // 🔴 AJOUTE CECI EN HAUT
 import { formatPrice } from '../utils/currency';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier" }) => {
   const { user } = useContext(AuthContext);
+  const { t } = useLanguage();
   const productImages = product.images?.length
     ? product.images
     : (product.imageUrl ? [product.imageUrl] : []);
@@ -15,7 +17,7 @@ const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier"
   const handleClick = () => {
     if (!user) {
       if (onButtonClick) onButtonClick(product);
-      toast.success(`${product.name} ajouté au panier ✅`);
+      toast.success(`${product.name} ${t('addedToCart') || 'ajouté au panier'} ✅`);
       return;
     }
     axios.post(getApiUrl("cartlogs"), {
@@ -30,7 +32,7 @@ const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier"
     //   addToCart(product);
     // }
 
-    toast.success(`${product.name} ajouté au panier ✅`);
+    toast.success(`${product.name} ${t('addedToCart') || 'ajouté au panier'} ✅`);
   };
 
   const isOutOfStock = product.quantite <= 0;
@@ -73,8 +75,8 @@ const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier"
 
         <p className={`product-stock ${isOutOfStock ? 'text-red-600' : 'text-green-600'}`}>
           {isOutOfStock
-            ? 'Rupture de stock'
-            : `Quantité disponible : ${product.quantite}`}
+            ? t('outOfStock')
+            : `${t('availableQty')} : ${product.quantite}`}
         </p>
 
         <button

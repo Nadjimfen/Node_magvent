@@ -1,5 +1,5 @@
 module.exports = {
-  termsVersion: process.env.PURCHASE_TERMS_VERSION || '2026-12-25',
+  termsVersion: process.env.PURCHASE_TERMS_VERSION || '2026-12-25-v2',
   currency: 'DZD',
   delivery: {
     method: 'standard',

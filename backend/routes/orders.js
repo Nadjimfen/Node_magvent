@@ -179,7 +179,9 @@ router.post('/', authenticate, async (req, res) => {
 });
 
 router.get('/mine', authenticate, async (req, res) => {
-  const orders = await Order.find({ user: req.user.id }).sort({ createdAt: -1 });
+  const orders = await Order.find({ user: req.user.id })
+    .populate('user', 'username email adresse')
+    .sort({ createdAt: -1 });
   res.json(orders);
 });
 

@@ -1,10 +1,21 @@
 import './Footer.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Footer = () => {
   const { user, openAuthModal } = useContext(AuthContext);
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+
+  const goToHomeSection = (sectionId) => {
+    navigate('/');
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  };
+
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -12,11 +23,11 @@ const Footer = () => {
         <div className="footer-section">
           <h2 className="footer-title">MagVet</h2>
           <p className="footer-description">
-            Vêtements tendance pour hommes et femmes. Livraison rapide et qualité garantie.
+            {t('footerDescription')}
           </p>
-          <p className="footer-copy">&copy; {new Date().getFullYear()} MagVet. Tous droits réservés.</p>
+          <p className="footer-copy">&copy; {new Date().getFullYear()} MagVet. {t('rights')}</p>
           <p className="footer-credit">
-            Développé par{' '}
+            {t('developedBy')}{' '}
             <a
               href="https://nadjimportfolioreact.vercel.app"
               target="_blank"
@@ -29,26 +40,29 @@ const Footer = () => {
 
         {/* Section 2 : Liens utiles */}
         <div className="footer-section">
-          <h3 className="footer-subtitle">Navigation</h3>
+          <h3 className="footer-subtitle">{t('navigation')}</h3>
           <ul className="footer-links">
-            <li><Link to="/">Accueil</Link></li>
-            <li><Link to="/products">Produits</Link></li>
-            <li><Link to="/contacts">Contact</Link></li>
+            <li><Link to="/">{t('home')}</Link></li>
+            <li><Link to="/products">{t('products')}</Link></li>
+            <li><button type="button" className="footer-link-btn" onClick={() => goToHomeSection('services')}>{t('services')}</button></li>
+            <li><Link to="/contacts">{t('contact')}</Link></li>
+            {user?.role === 'user' && <li><Link to="/cart">{t('myCart')}</Link></li>}
+            {user?.role === 'admin' && <li><Link to="/admin">{t('admin')}</Link></li>}
             {!user && (
               <li>
                 <button type="button" className="footer-auth-btn" onClick={() => openAuthModal('login')}>
-                  Se connecter / S’inscrire
+                  {t('auth')}
                 </button>
               </li>
             )}
-            {user && <li><Link to="/mes-commandes">Mes commandes</Link></li>}
-            <li><Link to="/conditions-dachat">Conditions d’achat</Link></li>
+            {user && <li><Link to="/mes-commandes">{t('orders')}</Link></li>}
+            <li><Link to="/conditions-dachat">{t('terms')}</Link></li>
           </ul>
         </div>
 
         {/* Section 3 : Contact & réseaux sociaux */}
         <div className="footer-section">
-          <h3 className="footer-subtitle">Contact</h3>
+          <h3 className="footer-subtitle">{t('contact')}</h3>
           <p><i className="fas fa-envelope"></i> contact@magvet.com</p>
           <p><i className="fas fa-phone-alt"></i> +213 540138503</p>
           <div className="footer-socials">

@@ -1,21 +1,23 @@
 import React from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ServicesSection = () => {
+    const { t } = useLanguage();
     return (
         <section id="services" className="services-section">
-        <h2>Nos Services</h2>
+        <h2>{t('services')}</h2>
         <div className="services-grid">
           <div className="service-card">
-            <h3>Livraison rapide</h3>
-            <p>Expédition sous 24h partout en Algérie.</p>
+            <h3>{t('fastDelivery')}</h3>
+            <p>{t('fastDeliveryText')}</p>
           </div>
           <div className="service-card">
-            <h3>Qualité garantie</h3>
-            <p>Produits soigneusement sélectionnés pour leur qualité.</p>
+            <h3>{t('quality')}</h3>
+            <p>{t('qualityText')}</p>
           </div>
           <div className="service-card">
-            <h3>Satisfait ou remboursé</h3>
-            <p>Retour possible sous 7 jours.</p>
+            <h3>{t('satisfied')}</h3>
+            <p>{t('satisfiedText')}</p>
           </div>
         </div>
       </section>

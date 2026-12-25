@@ -40,7 +40,7 @@ test('autorise une demande de retour dans les 4 jours ouvrables', () => {
 });
 
 test('exige l acceptation de la version actuelle des conditions', () => {
-  assert.equal(validateAcceptedTerms({ accepted: true, version: '2026-12-25' }, '2026-12-25'), true);
-  assert.equal(validateAcceptedTerms({ accepted: true, version: 'ancienne' }, '2026-12-25'), false);
-  assert.equal(validateAcceptedTerms({ accepted: false, version: '2026-12-25' }, '2026-12-25'), false);
+  assert.equal(validateAcceptedTerms({ accepted: true, version: '2026-12-25-v2' }, '2026-12-25-v2'), true);
+  assert.equal(validateAcceptedTerms({ accepted: true, version: 'ancienne' }, '2026-12-25-v2'), false);
+  assert.equal(validateAcceptedTerms({ accepted: false, version: '2026-12-25-v2' }, '2026-12-25-v2'), false);
 });

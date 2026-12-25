@@ -1,5 +1,15 @@
+import { useLanguage } from '../contexts/LanguageContext';
+
 const CheckoutProgress = ({ step }) => {
-  const steps = ['Panier', 'Connexion', 'Livraison', 'Paiement', 'Vérification', 'Confirmation'];
+  const { t } = useLanguage();
+  const steps = [
+    t('myCartTitle'),
+    t('loginOrSignup'),
+    t('deliveryAddress'),
+    t('payment'),
+    t('verify'),
+    t('orderConfirmed')
+  ];
 
   return (
     <nav className="checkout-progress" aria-label="Progression de la commande">

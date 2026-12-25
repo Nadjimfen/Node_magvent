@@ -1,22 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { formatPrice } from '../utils/currency';
 import { getApiUrl } from '../config/api';
+import { AuthContext } from '../contexts/AuthContext';
+import PrintInvoice from '../Components/PrintInvoice';
+import { useLanguage } from '../contexts/LanguageContext';
 import './MyOrders.css';
 
-const statusLabels = {
-  en_attente: 'En attente',
-  confirmee: 'Confirmée',
-  expediee: 'Expédiée',
-  livree: 'Livrée',
-  annulee: 'Annulée',
-  retour_demande: 'Retour demandé',
-  retour_recu: 'Retour reçu',
-  remboursee: 'Remboursée'
-};
-
 const MyOrders = () => {
+  const { user } = useContext(AuthContext);
+  const { t } = useLanguage();
   const [orders, setOrders] = useState([]);
+  const [seller, setSeller] = useState(null);
+  const [printOrderId, setPrintOrderId] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [returnOrderId, setReturnOrderId] = useState('');
@@ -35,6 +31,29 @@ const MyOrders = () => {
   };
 
   useEffect(loadOrders, []);
+  useEffect(() => {
+    axios.get(getApiUrl('orders/seller/public'))
+      .then((response) => setSeller(response.data.seller))
+      .catch(() => setSeller(null));
+  }, []);
+
+  const statusLabels = {
+    en_attente: t('pending'),
+    confirmee: t('confirmed'),
+    expediee: t('shipped'),
+    livree: t('delivered'),
+    annulee: t('cancelled'),
+    retour_demande: t('returnRequested'),
+    retour_recu: t('returnReceived'),
+    remboursee: t('refunded')
+  };
+
+  const printInvoice = (orderId) => {
+    setPrintOrderId(orderId);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => window.print());
+    });
+  };
 
   const cancelOrder = async (orderId) => {
     if (!window.confirm('Annuler gratuitement cette commande ?')) return;
@@ -57,14 +76,14 @@ const MyOrders = () => {
     }
   };
 
-  if (loading) return <main className="orders-page"><p>Chargement des commandes…</p></main>;
+  if (loading) return <main className="orders-page"><p>{t('loadingOrders')}</p></main>;
 
   return (
     <main className="orders-page">
-      <h1>Mes commandes</h1>
+      <h1>{t('orders')}</h1>
       {error && <p className="orders-error" role="alert">{error}</p>}
       {orders.length === 0 ? (
-        <p>Vous n’avez pas encore de commande.</p>
+        <p>{t('noOrders')}</p>
       ) : orders.map((order) => (
         <article className="order-card" key={order._id}>
           <header className="order-card-header">
@@ -77,19 +96,19 @@ const MyOrders = () => {
 
           <div className="order-card-grid">
             <div>
-              <h2>Produits</h2>
+              <h2>{t('productsLabel')}</h2>
               {order.items.map((item) => (
                 <p key={`${item.product}-${item.name}`}>{item.quantity} × {item.name} — {formatPrice(item.lineTotal, 'DZD')}</p>
               ))}
             </div>
             <div>
-              <h2>Livraison</h2>
+              <h2>{t('deliveryAddress')}</h2>
               <p>{order.deliveryAddress.numero} {order.deliveryAddress.rue}</p>
               <p>{order.deliveryAddress.ville}, {order.deliveryAddress.codePostal}</p>
               <p>{order.delivery.delay}</p>
             </div>
             <div>
-              <h2>Paiement et total</h2>
+              <h2>{t('payment')} / {t('totalPrice')}</h2>
               <p>{order.payment.method}</p>
               <strong>{formatPrice(order.total, 'DZD')}</strong>
             </div>
@@ -97,19 +116,19 @@ const MyOrders = () => {
 
           <div className="order-actions">
             {['en_attente', 'confirmee'].includes(order.status) && (
-              <button type="button" className="order-danger" onClick={() => cancelOrder(order._id)}>Annuler gratuitement</button>
+              <button type="button" className="order-danger" onClick={() => cancelOrder(order._id)}>{t('cancel')}</button>
             )}
             {order.status === 'livree' && (
-              <button type="button" className="order-secondary" onClick={() => setReturnOrderId(order._id)}>Demander un retour</button>
+              <button type="button" className="order-secondary" onClick={() => setReturnOrderId(order._id)}>{t('requestReturn')}</button>
             )}
-            <button type="button" className="order-secondary" onClick={() => window.print()}>Facture</button>
+            <button type="button" className="order-secondary" onClick={() => printInvoice(order._id)}>{t('invoice')}</button>
           </div>
 
           {returnOrderId === order._id && (
             <form className="return-form" onSubmit={submitReturn}>
-              <h2>Demande de retour</h2>
+              <h2>{t('returnRequest')}</h2>
               <label>
-                Motif
+                {t('reason')}
                 <select value={returnForm.reason} onChange={(event) => setReturnForm((current) => ({ ...current, reason: event.target.value }))}>
                   <option value="retard_livraison">Retard de livraison</option>
                   <option value="produit_non_conforme">Produit non conforme</option>
@@ -118,7 +137,7 @@ const MyOrders = () => {
                 </select>
               </label>
               <label>
-                Solution demandée
+                {t('requestedSolution')}
                 <select value={returnForm.requestedSolution} onChange={(event) => setReturnForm((current) => ({ ...current, requestedSolution: event.target.value }))}>
                   <option value="nouvelle_livraison">Nouvelle livraison</option>
                   <option value="reparation">Réparation</option>
@@ -127,15 +146,21 @@ const MyOrders = () => {
                 </select>
               </label>
               <label>
-                Description
+                {t('description')}
                 <textarea rows="4" value={returnForm.description} onChange={(event) => setReturnForm((current) => ({ ...current, description: event.target.value }))} />
               </label>
               <div className="order-actions">
-                <button type="button" className="order-secondary" onClick={() => setReturnOrderId('')}>Fermer</button>
-                <button type="submit" className="order-primary">Envoyer la demande</button>
+                <button type="button" className="order-secondary" onClick={() => setReturnOrderId('')}>{t('close')}</button>
+                <button type="submit" className="order-primary">{t('sendRequest')}</button>
               </div>
             </form>
           )}
+          <PrintInvoice
+            order={order}
+            customerName={order.user?.username || user?.username}
+            seller={seller}
+            printActive={printOrderId === order._id}
+          />
         </article>
       ))}
     </main>

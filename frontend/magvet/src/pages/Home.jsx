@@ -4,9 +4,11 @@ import emailjs from '@emailjs/browser';
 import ProductCard from '../Components/ProductCard';
 import { AuthContext } from '../contexts/AuthContext';
 import { getApiUrl } from '../config/api';
+import { useLanguage } from '../contexts/LanguageContext';
 import './Home.css';
 
 const Home = () => {
+  const { t } = useLanguage();
 
   const [products, setProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -97,44 +99,44 @@ const Home = () => {
     <div className="home-page">
       {/* Hero */}
       <section id="hero" className="hero-section">
-        <h1>Bienvenue chez Mychop</h1>
-        <p>Vêtements tendances pour homme et femme</p>
+        <h1>{t('welcome')}</h1>
+        <p>{t('heroText')}</p>
         <button
           type="button"
           className="btn-hero"
           onClick={() => document.getElementById('produits')?.scrollIntoView({ behavior: 'smooth' })}
         >
-          Voir nos produits
+          {t('viewProducts')}
         </button>
       </section>
 
       {/* Services */}
       <section id="services" className="services-section">
-        <h2>Nos Services</h2>
+        <h2>{t('services')}</h2>
         <div className="services-grid">
           <div className="service-card">
-            <h3>Livraison rapide</h3>
-            <p>Expédition sous 24h partout en Algérie.</p>
+            <h3>{t('fastDelivery')}</h3>
+            <p>{t('fastDeliveryText')}</p>
           </div>
           <div className="service-card">
-            <h3>Qualité garantie</h3>
-            <p>Produits soigneusement sélectionnés pour leur qualité.</p>
+            <h3>{t('quality')}</h3>
+            <p>{t('qualityText')}</p>
           </div>
           <div className="service-card">
-            <h3>Satisfait ou remboursé</h3>
-            <p>Retour possible sous 7 jours.</p>
+            <h3>{t('satisfied')}</h3>
+            <p>{t('satisfiedText')}</p>
           </div>
         </div>
       </section>
 
       {/* Produits */}
       <section id="produits" className="products-section">
-        <h2>Nos Produits</h2>
+        <h2>{t('products')}</h2>
         <div className="products-grid">
           {loadingProducts ? (
-            <p>Chargement des produits...</p>
+            <p>{t('loadingProducts')}</p>
           ) : productError ? (
-            <p>{productError}</p>
+            <p>{productError || t('loadError')}</p>
           ) : products.length > 0 ? (
             products.map((product) => (
               <ProductCard
@@ -146,19 +148,19 @@ const Home = () => {
               
             ))
           ) : (
-            <p>Aucun produit disponible pour le moment.</p>
+            <p>{t('noProducts')}</p>
           )}
         </div>
       </section>
 
       {/* Contact */}
       <section id="contact" className="contact-section">
-        <h2>Contactez-nous</h2>
+        <h2>{t('contactUs')}</h2>
         <form ref={formRef} onSubmit={sendEmail} className="contact-form">
           <input
             type="text"
             name="user_name"
-            placeholder="Votre nom"
+            placeholder={t('yourName')}
             required
             value={contactData.nom}
             onChange={handleContactChange}
@@ -166,20 +168,20 @@ const Home = () => {
           <input
             type="email"
             name="user_email"
-            placeholder="Votre email"
+            placeholder={t('yourEmail')}
             required
             value={contactData.email}
             onChange={handleContactChange}
           />
           <textarea
             name="message"
-            placeholder="Votre message"
+            placeholder={t('yourMessage')}
             rows="5"
             required
             value={contactData.message}
             onChange={handleContactChange}
           />
-          <button type="submit">Envoyer</button>
+          <button type="submit">{t('send')}</button>
         </form>
       </section>
 

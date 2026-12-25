@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { getApiUrl } from '../config/api';
 import './PurchaseTerms.css';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const PurchaseTerms = () => {
+  const { t } = useLanguage();
   const [sellerInfo, setSellerInfo] = useState(null);
 
   useEffect(() => {
@@ -22,8 +24,8 @@ const PurchaseTerms = () => {
   return (
     <main className="terms-page">
       <article className="terms-card">
-        <h1>Conditions d’achat</h1>
-        <p className="terms-version">Version applicable : {sellerInfo?.termsVersion || '2026-12-25'}</p>
+        <h1>{t('terms')}</h1>
+        <p className="terms-version">Version applicable : {sellerInfo?.termsVersion || '2026-12-25-v2'}</p>
 
         <section>
           <h2>1. Vendeur</h2>
@@ -41,7 +43,9 @@ const PurchaseTerms = () => {
         <section>
           <h2>3. Prix, commande et paiement</h2>
           <p>Les prix sont indiqués en dinars algériens, toutes taxes comprises. Le total final vérifié par le serveur inclut les frais de livraison applicables.</p>
-          <p>Modes proposés : CIB, Edahabia et paiement à la livraison. Les paiements CIB/Edahabia doivent être réalisés avec un prestataire agréé; aucune donnée bancaire n’est enregistrée sur cette application.</p>
+          <p><strong>{t('payment')} :</strong> {t('paymentOnDelivery')}</p>
+          <p>Le paiement en ligne par carte CIB ou Edahabia est indiqué comme « bientôt disponible » et n’est pas activé. Aucun montant n’est débité par cette application tant que le paiement en ligne n’a pas été raccordé à un prestataire agréé.</p>
+          <p>Aucune donnée bancaire ou information de carte n’est demandée, enregistrée ou conservée par MyChop.</p>
         </section>
 
         <section>

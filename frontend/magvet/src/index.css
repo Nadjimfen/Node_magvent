@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities; */
 
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="rtl"] .header,
+html[dir="rtl"] .nav,
+html[dir="rtl"] .footer-container,
+html[dir="rtl"] .checkout-actions,
+html[dir="rtl"] .order-actions,
+html[dir="rtl"] .order-card-header {
+  direction: rtl;
+}
+
 :root {
   color-scheme: light;
 }

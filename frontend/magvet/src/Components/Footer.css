@@ -87,6 +87,21 @@
   transition: color 0.3s;
 }
 
+.footer-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+  font: inherit;
+  transition: color 0.3s;
+}
+
+.footer-link-btn:hover,
+.footer-link-btn:focus-visible {
+  color: #60a5fa;
+}
+
 .footer-auth-btn:hover {
   color: #60a5fa;
 }
