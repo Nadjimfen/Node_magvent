@@ -45,6 +45,9 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
   const [showPassword, setShowPassword] = useState({});
   const [status, setStatus] = useState('');
   const [serverError, setServerError] = useState('');
+  const [forgotMode, setForgotMode] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [forgotMessage, setForgotMessage] = useState('');
   const cardRef = useRef(null);
 
   const isOpen = forceOpen || authModal.open;
@@ -57,6 +60,9 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
     setStatus('');
     setServerError('');
     setTouched({});
+    setForgotMode(false);
+    setForgotEmail('');
+    setForgotMessage('');
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event) => {
@@ -87,6 +93,9 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
     setStatus('');
     setServerError('');
     setTouched({});
+    setForgotMode(false);
+    setForgotEmail('');
+    setForgotMessage('');
   };
 
   const close = () => {
@@ -219,6 +228,35 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
     }
   };
 
+  const handleForgotPassword = async (event) => {
+    event.preventDefault();
+    if (!emailPattern.test(forgotEmail.trim())) {
+      setStatus('error');
+      setServerError(
+        language === 'en'
+          ? 'Enter a valid email address'
+          : language === 'ar'
+            ? 'أدخل بريداً إلكترونياً صالحاً'
+            : 'Saisissez une adresse e-mail valide'
+      );
+      return;
+    }
+
+    setStatus('loading');
+    setServerError('');
+    setForgotMessage('');
+    try {
+      const response = await axios.post(getApiUrl('auth/forgot-password'), {
+        email: forgotEmail.trim().toLowerCase()
+      });
+      setStatus('success');
+      setForgotMessage(response.data.message);
+    } catch (error) {
+      setStatus('error');
+      setServerError(error.response?.data?.message || 'Erreur lors de la demande');
+    }
+  };
+
   const togglePassword = (name) => {
     setShowPassword((current) => ({ ...current, [name]: !current[name] }));
   };
@@ -264,7 +302,43 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
         <h2 id="auth-title">{tab === 'login' ? t('welcome') : (language === 'en' ? 'Create your account' : language === 'ar' ? 'إنشاء حسابك' : 'Créer votre compte')}</h2>
 
         <div className="auth-form-stage">
-          {tab === 'login' ? (
+          {forgotMode ? (
+            <form className="auth-form auth-form-enter" onSubmit={handleForgotPassword} noValidate>
+              <h3 className="auth-forgot-title">{t('forgotTitle')}</h3>
+              <p className="auth-forgot-text">{t('forgotText')}</p>
+              <div className="floating-field">
+                <FaEnvelope className="field-icon" />
+                <input
+                  id="forgot-email"
+                  type="email"
+                  name="forgotEmail"
+                  value={forgotEmail}
+                  onChange={(event) => setForgotEmail(event.target.value)}
+                  placeholder=" "
+                />
+                <label htmlFor="forgot-email">
+                  {language === 'en' ? 'Email address' : language === 'ar' ? 'البريد الإلكتروني' : 'Adresse e-mail'}
+                </label>
+              </div>
+              {forgotMessage && <p className="auth-forgot-success" role="status">{forgotMessage}</p>}
+              {serverError && <p className="server-error" role="alert">{serverError}</p>}
+              <button type="submit" className="auth-submit" disabled={status === 'loading'}>
+                {status === 'loading' ? <span className="auth-spinner" /> : t('sendResetLink')}
+              </button>
+              <button
+                type="button"
+                className="auth-back-link"
+                onClick={() => {
+                  setForgotMode(false);
+                  setForgotMessage('');
+                  setServerError('');
+                  setStatus('');
+                }}
+              >
+                {t('backToLogin')}
+              </button>
+            </form>
+          ) : tab === 'login' ? (
             <form className="auth-form auth-form-enter" onSubmit={handleLogin} noValidate>
               <div className="floating-field">
                 <FaEnvelope className="field-icon" />
@@ -312,9 +386,19 @@ const AuthModal = ({ forceOpen = false, initialTab = 'login', routeModal = false
                   <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
                   <span>Se souvenir de moi</span>
                 </label>
-                <span className="forgot-password" title="Fonctionnalité non disponible">
-                  Mot de passe oublié ?
-                </span>
+                <button
+                  type="button"
+                  className="forgot-password"
+                  onClick={() => {
+                    setForgotMode(true);
+                    setForgotEmail(loginForm.email);
+                    setForgotMessage('');
+                    setServerError('');
+                    setStatus('');
+                  }}
+                >
+                  {t('forgotPassword')}
+                </button>
               </div>
 
               {serverError && <p className="server-error" role="alert">{serverError}</p>}

@@ -2,8 +2,39 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 const User = require('../models/User');
 const { authenticate, requireAdmin } = require('../middleware/authMiddleware');
+
+const hashResetToken = (token) =>
+  crypto.createHash('sha256').update(token).digest('hex');
+
+const createMailTransport = () => {
+  if (process.env.SMTP_HOST) {
+    return nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT || 587),
+      secure: process.env.SMTP_SECURE === 'true',
+      auth: process.env.SMTP_USER ? {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+      } : undefined
+    });
+  }
+
+  if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+    return nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+      }
+    });
+  }
+
+  return null;
+};
 
 // 📌 Register
 router.post('/register', async (req, res) => {
@@ -73,6 +104,79 @@ router.post('/login', async (req, res) => {
         email: user.email,
         role: user.role,
         adresse: user.adresse // ← ajoute cette ligne !
+      }
+    });
+
+    router.post('/forgot-password', async (req, res) => {
+      const email = req.body.email?.trim().toLowerCase();
+      if (!email) {
+        return res.status(400).json({ message: 'Veuillez saisir votre adresse e-mail' });
+      }
+
+      try {
+        const user = await User.findOne({ email }).select('+passwordResetTokenHash +passwordResetExpires');
+        if (user) {
+          const resetToken = crypto.randomBytes(32).toString('hex');
+          user.passwordResetTokenHash = hashResetToken(resetToken);
+          user.passwordResetExpires = new Date(Date.now() + 30 * 60 * 1000);
+          await user.save();
+
+          const transporter = createMailTransport();
+          if (transporter) {
+            const frontUrl = (process.env.FRONT_URL || 'http://localhost:5173').replace(/\/$/, '');
+            const resetUrl = `${frontUrl}/reset-password/${resetToken}`;
+            await transporter.sendMail({
+              from: process.env.SMTP_FROM || process.env.SMTP_USER,
+              to: user.email,
+              subject: 'Réinitialisation de votre mot de passe MyChop',
+              text: `Vous avez demandé la réinitialisation de votre mot de passe. Utilisez ce lien pendant 30 minutes : ${resetUrl}`,
+              html: `
+                <div style="font-family:Arial,sans-serif;color:#0f172a">
+                  <h2>Réinitialisation du mot de passe</h2>
+                  <p>Vous avez demandé la réinitialisation de votre mot de passe MyChop.</p>
+                  <p><a href="${resetUrl}" style="display:inline-block;padding:12px 18px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px">Créer un nouveau mot de passe</a></p>
+                  <p>Ce lien expire dans 30 minutes.</p>
+                  <p>Si vous n’avez pas effectué cette demande, ignorez cet e-mail.</p>
+                </div>
+              `
+            });
+          }
+        }
+      } catch (error) {
+        console.error('Erreur demande réinitialisation:', error.message);
+      }
+
+      return res.status(200).json({
+        message: 'Si un compte utilise cette adresse, un e-mail de réinitialisation a été envoyé'
+      });
+    });
+
+    router.post('/reset-password', async (req, res) => {
+      const { token, password } = req.body;
+
+      if (!token || typeof password !== 'string' || password.length < 8) {
+        return res.status(400).json({ message: 'Le mot de passe doit contenir au moins 8 caractères' });
+      }
+
+      try {
+        const tokenHash = hashResetToken(token);
+        const user = await User.findOne({
+          passwordResetTokenHash: tokenHash,
+          passwordResetExpires: { $gt: new Date() }
+        }).select('+passwordResetTokenHash +passwordResetExpires');
+
+        if (!user) {
+          return res.status(400).json({ message: 'Lien invalide ou expiré' });
+        }
+
+        user.password = password;
+        user.passwordResetTokenHash = null;
+        user.passwordResetExpires = null;
+        await user.save();
+
+        res.json({ message: 'Mot de passe réinitialisé avec succès' });
+      } catch (error) {
+        res.status(500).json({ message: 'Erreur lors de la réinitialisation', error: error.message });
       }
     });
   } catch (err) {

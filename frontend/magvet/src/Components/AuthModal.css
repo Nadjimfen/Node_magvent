@@ -265,7 +265,42 @@
 .forgot-password {
   color: #64748b;
   text-decoration: underline dotted;
-  cursor: help;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.auth-forgot-title {
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+.auth-forgot-text {
+  margin: 0 0 8px;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.auth-forgot-success {
+  margin: 4px 0;
+  padding: 10px;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  background: #f0fdf4;
+  color: #166534;
+  text-align: center;
+}
+
+.auth-back-link {
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 700;
 }
 
 .password-strength {

@@ -24,6 +24,7 @@ import Checkout from './pages/Checkout';
 import MyOrders from './pages/MyOrders';
 import PurchaseTerms from './pages/PurchaseTerms';
 import AdminOrders from './pages/AdminOrders';
+import ResetPassword from './pages/ResetPassword';
 
 
 <Routes>
@@ -88,6 +89,7 @@ function App() {
         <Route path="/add-product" element={<ProtectedRoute role="admin"><AddProduct /></ProtectedRoute>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/admin" element={<ProtectedRoute role="admin"><Admin /></ProtectedRoute>} />
         <Route path="/admin/products" element={<ProtectedRoute role="admin"><ProductManager /></ProtectedRoute>} />
         <Route path="/admin/users" element={<ProtectedRoute role="admin"><UserManager /></ProtectedRoute>} />
