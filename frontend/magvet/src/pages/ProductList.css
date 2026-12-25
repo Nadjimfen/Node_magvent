@@ -29,4 +29,17 @@
       grid-template-columns: repeat(3, 1fr);
     }
   }
+
+  @media (max-width: 639px) {
+    .product-grid {
+      grid-template-columns: minmax(0, 320px);
+      justify-content: center;
+    }
+
+    .product-grid .product-card {
+      width: 100%;
+      max-width: 320px;
+      justify-self: center;
+    }
+  }
   

@@ -34,7 +34,7 @@ const ProductDisplay = () => {
           {Object.keys(groupedProducts[gender]).map(category => (
             <div key={category} className="mb-6">
               <h3 className="text-xl font-semibold text-gray-700 mb-2">{category}</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="product-grid">
                 {groupedProducts[gender][category].map(product => (
                   <ProductCard key={product._id} product={product} />
                 ))}

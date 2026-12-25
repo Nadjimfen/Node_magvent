@@ -103,6 +103,33 @@
     gap: 1.5rem;
     padding: 1rem;
   }
+
+  @media (max-width: 639px) {
+    .cart-page {
+      padding: 24px 12px;
+    }
+
+    .products-grid {
+      grid-template-columns: minmax(0, 320px);
+      justify-content: center;
+    }
+
+    .cart-card {
+      width: 100%;
+      max-width: 320px;
+      justify-self: center;
+      text-align: center;
+    }
+
+    .cart-card div {
+      align-items: center;
+    }
+
+    .cart-card h3,
+    .cart-page h3 {
+      text-align: center;
+    }
+  }
   
   .cart-card {
     background-color: #ffffff;

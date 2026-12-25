@@ -206,6 +206,34 @@ section h2 {
   background-color: #1565c0;
 }
 
+@media (max-width: 639px) {
+  .products-grid {
+    grid-template-columns: minmax(0, 320px);
+    justify-content: center;
+    padding: 1.5rem 1rem;
+  }
+
+  .products-grid .product-card {
+    width: 100%;
+    max-width: 320px;
+    justify-self: center;
+  }
+
+  .product-details {
+    align-items: center;
+    text-align: center;
+  }
+
+  .product-footer {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .add-to-cart-btn {
+    align-self: center;
+  }
+}
 
 /* Contact */
 .contact-form {

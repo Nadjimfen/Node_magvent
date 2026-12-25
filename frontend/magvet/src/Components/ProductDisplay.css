@@ -41,5 +41,17 @@
     .category-title {
       font-size: 1.1rem;
     }
+
+    .product-grid {
+      grid-template-columns: minmax(0, 320px);
+      justify-content: center;
+      text-align: center;
+    }
+
+    .product-grid .product-card {
+      width: 100%;
+      max-width: 320px;
+      justify-self: center;
+    }
   }
   

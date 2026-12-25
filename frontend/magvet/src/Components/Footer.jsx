@@ -12,6 +12,16 @@ const Footer = () => {
             Vêtements tendance pour hommes et femmes. Livraison rapide et qualité garantie.
           </p>
           <p className="footer-copy">&copy; {new Date().getFullYear()} MagVet. Tous droits réservés.</p>
+          <p className="footer-credit">
+            Développé par{' '}
+            <a
+              href="https://nadjimportolioreact.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Fennouch Nadjim — Développeur web
+            </a>
+          </p>
         </div>
 
         {/* Section 2 : Liens utiles */}
