@@ -82,6 +82,42 @@
   .nav a:hover {
     color: #007acc;
   }
+
+  .auth-header-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid #60a5fa;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .auth-header-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
+  }
+
+  .auth-header-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid #60a5fa;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .auth-header-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
+  }
   
   .user-info {
     display: flex;
@@ -213,6 +249,10 @@
   .logout-btn {
     width: 100%;
     text-align: center;
+  }
+
+  .auth-header-btn {
+    width: 100%;
   }
 
   .header-tools {

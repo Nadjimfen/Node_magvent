@@ -8,7 +8,7 @@ import { getApiUrl } from '../config/api';
 import './Header.css'; 
 
 const Header = () => {
-  const { user, logout } = useContext(AuthContext);
+  const { user, logout, openAuthModal } = useContext(AuthContext);
   const navigate = useNavigate();
   const { cartItems } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -42,17 +42,17 @@ const Header = () => {
     fr: {
       products: "Produits", contact: "Contact", services: "Nos Services",
       category: "Categorie", cart: "Panier", add: "Ajouter", admin: "Espace Admin",
-      logout: "Deconnexion", login: "Connexion", register: "Inscription"
+      logout: "Deconnexion", auth: "Se connecter / S'inscrire"
     },
     en: {
       products: "Products", contact: "Contact", services: "Our Services",
       category: "Category", cart: "Cart", add: "Add", admin: "Admin Area",
-      logout: "Logout", login: "Login", register: "Register"
+      logout: "Logout", auth: "Sign in / Sign up"
     },
     ar: {
       products: "المنتجات", contact: "اتصل بنا", services: "خدماتنا",
       category: "الفئة", cart: "السلة", add: "إضافة", admin: "مساحة المدير",
-      logout: "تسجيل الخروج", login: "تسجيل الدخول", register: "إنشاء حساب"
+      logout: "تسجيل الخروج", auth: "تسجيل الدخول / إنشاء حساب"
     }
   }[language];
 
@@ -123,10 +123,16 @@ const Header = () => {
             <button onClick={handleLogout} className="logout-btn">{labels.logout}</button>
           </div>
         ) : (
-          <>
-            <Link to="/login" onClick={() => setMenuOpen(false)}>{labels.login}</Link>
-            <Link to="/register" onClick={() => setMenuOpen(false)}>{labels.register}</Link>
-          </>
+          <button
+            type="button"
+            className="auth-header-btn"
+            onClick={() => {
+              setMenuOpen(false);
+              openAuthModal('login');
+            }}
+          >
+            {labels.auth}
+          </button>
         )}
 
         <div className="header-tools">

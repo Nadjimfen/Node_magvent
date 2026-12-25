@@ -1,7 +1,10 @@
 import './Footer.css';
 import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { AuthContext } from '../contexts/AuthContext';
 
 const Footer = () => {
+  const { user, openAuthModal } = useContext(AuthContext);
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -31,8 +34,13 @@ const Footer = () => {
             <li><Link to="/">Accueil</Link></li>
             <li><Link to="/products">Produits</Link></li>
             <li><Link to="/contacts">Contact</Link></li>
-            <li><Link to="/login">Connexion</Link></li>
-            <li><Link to="/register">Inscription</Link></li>
+            {!user && (
+              <li>
+                <button type="button" className="footer-auth-btn" onClick={() => openAuthModal('login')}>
+                  Se connecter / S’inscrire
+                </button>
+              </li>
+            )}
           </ul>
         </div>
 

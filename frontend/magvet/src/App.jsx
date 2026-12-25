@@ -19,6 +19,7 @@ import EditProduct from './pages/EditProduct';
 import CategoryManager from './Components/CategoryManager';
 import ProtectedRoute from './Components/ProtectedRoute';
 import AdminCarts from './Components/AdminCarts';
+import AuthModal from './Components/AuthModal';
 
 
 <Routes>
@@ -41,6 +42,7 @@ function App() {
     <div className="min-h-screen bg-gray-50">
       {/* Header global */}
       <Header />
+      <AuthModal />
 
       {/* Routes principales */}
       <Routes>

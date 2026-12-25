@@ -77,6 +77,20 @@
   color: #fff;
 }
 
+.footer-auth-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+  font: inherit;
+  transition: color 0.3s;
+}
+
+.footer-auth-btn:hover {
+  color: #60a5fa;
+}
+
 .footer-socials {
   margin-top: 15px;
 }
