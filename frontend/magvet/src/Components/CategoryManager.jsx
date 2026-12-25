@@ -27,6 +27,7 @@ const CategoryManager = () => {
     event.preventDefault();
     try {
       await axios.post(getApiUrl('categories'), { name });
+      window.dispatchEvent(new Event('categoriesChanged'));
       setName('');
       await loadCategories();
     } catch (error) {
@@ -37,6 +38,7 @@ const CategoryManager = () => {
   const handleUpdate = async (id) => {
     try {
       await axios.put(getApiUrl(`categories/${id}`), { name: editingName });
+      window.dispatchEvent(new Event('categoriesChanged'));
       setEditingId(null);
       setEditingName('');
       await loadCategories();
@@ -50,6 +52,7 @@ const CategoryManager = () => {
 
     try {
       await axios.delete(getApiUrl(`categories/${id}`));
+      window.dispatchEvent(new Event('categoriesChanged'));
       await loadCategories();
     } catch (error) {
       alert(error.response?.data?.message || 'Erreur lors de la suppression');

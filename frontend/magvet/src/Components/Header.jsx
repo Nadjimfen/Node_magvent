@@ -17,9 +17,14 @@ const Header = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    axios.get(getApiUrl('categories'))
+    const loadCategories = () => axios.get(getApiUrl('categories'))
       .then((res) => setCategories(res.data))
       .catch((err) => console.error('Erreur chargement catégories :', err));
+
+    loadCategories();
+    window.addEventListener('categoriesChanged', loadCategories);
+
+    return () => window.removeEventListener('categoriesChanged', loadCategories);
   }, []);
 
   useEffect(() => {
