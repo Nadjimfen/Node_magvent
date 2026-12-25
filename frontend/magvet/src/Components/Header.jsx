@@ -42,17 +42,17 @@ const Header = () => {
     fr: {
       products: "Produits", contact: "Contact", services: "Nos Services",
       category: "Categorie", cart: "Panier", add: "Ajouter", admin: "Espace Admin",
-      logout: "Deconnexion", auth: "Se connecter / S'inscrire"
+      logout: "Deconnexion", auth: "Se connecter / S'inscrire", orders: "Mes commandes"
     },
     en: {
       products: "Products", contact: "Contact", services: "Our Services",
       category: "Category", cart: "Cart", add: "Add", admin: "Admin Area",
-      logout: "Logout", auth: "Sign in / Sign up"
+      logout: "Logout", auth: "Sign in / Sign up", orders: "My orders"
     },
     ar: {
       products: "المنتجات", contact: "اتصل بنا", services: "خدماتنا",
       category: "الفئة", cart: "السلة", add: "إضافة", admin: "مساحة المدير",
-      logout: "تسجيل الخروج", auth: "تسجيل الدخول / إنشاء حساب"
+      logout: "تسجيل الخروج", auth: "تسجيل الدخول / إنشاء حساب", orders: "طلباتي"
     }
   }[language];
 
@@ -120,6 +120,9 @@ const Header = () => {
           <div className="user-info">
             <FaUserCircle className="user-icon" />
             <span className="username">{user.username}</span>
+            {user.role !== 'admin' && (
+              <Link to="/mes-commandes" onClick={() => setMenuOpen(false)}>{labels.orders}</Link>
+            )}
             <button onClick={handleLogout} className="logout-btn">{labels.logout}</button>
           </div>
         ) : (

@@ -41,6 +41,8 @@ const Footer = () => {
                 </button>
               </li>
             )}
+            {user && <li><Link to="/mes-commandes">Mes commandes</Link></li>}
+            <li><Link to="/conditions-dachat">Conditions d’achat</Link></li>
           </ul>
         </div>
 

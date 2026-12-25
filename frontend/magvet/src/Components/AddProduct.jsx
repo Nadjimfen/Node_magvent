@@ -12,7 +12,7 @@ const AddProduct = () => {
     category: '',
     gender: '',
     quantite: '',
-    currency: 'EUR',
+    currency: 'DZD',
   });
   const [images, setImages] = useState([]);
   const [imagePreviews, setImagePreviews] = useState([]);
@@ -68,7 +68,7 @@ const AddProduct = () => {
         category: '',
         gender: '',
         quantite: '',
-        currency: 'EUR',
+        currency: 'DZD',
       });
       setImages([]);
       setImagePreviews([]);
@@ -87,12 +87,10 @@ const AddProduct = () => {
         
         <textarea name="description" placeholder="Description" value={formData.description} onChange={handleChange} rows="3" required />
         
-        <input type="number" name="price" placeholder="Prix (€)" value={formData.price} onChange={handleChange} required />
+        <input type="number" name="price" placeholder="Prix TTC (DA)" value={formData.price} onChange={handleChange} required />
         
         <select name="currency" value={formData.currency} onChange={handleChange} required>
           <option value="DZD">Dinar algérien (DZD)</option>
-          <option value="EUR">Euro (EUR)</option>
-          <option value="USD">Dollar américain (USD)</option>
         </select>
         
         <select name="size" value={formData.size} onChange={handleChange} required>

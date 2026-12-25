@@ -16,6 +16,12 @@ exports.getAllProducts = async (req, res) => {
 exports.createProduct = async (req, res) => {
   try {
     const { name, description, price, size, category, gender, quantite, currency } = req.body;
+    if (currency && currency !== 'DZD') {
+      return res.status(400).json({ message: 'Les prix doivent être indiqués en dinars algériens (DZD)' });
+    }
+    if (currency && currency !== 'DZD') {
+      return res.status(400).json({ message: 'Les prix doivent être indiqués en dinars algériens (DZD)' });
+    }
     const uploadedImages = (req.files || []).map((file) => file.filename);
 
     if (uploadedImages.length === 0) {
@@ -31,7 +37,7 @@ exports.createProduct = async (req, res) => {
       size,
       category,     // type de produit : T-shirt, Chaussures...
       gender,       // Homme ou Femme
-      currency,
+      currency: 'DZD',
       imageUrl,
       images: uploadedImages,
       quantite
@@ -60,7 +66,7 @@ exports.updateProduct = async (req, res) => {
       size,
       category,
       gender,
-      currency,
+      currency: 'DZD',
       quantite,
     };
 

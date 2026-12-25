@@ -5,4 +5,6 @@ export const currencySymbols = {
 };
 
 export const formatPrice = (price, currency = 'EUR') =>
-  `${Number(price || 0).toFixed(2)} ${currencySymbols[currency] || currency}`;
+  currency === 'DZD'
+    ? `${Math.round(Number(price || 0)).toLocaleString('fr-DZ')} DA TTC`
+    : `${Number(price || 0).toFixed(2)} ${currencySymbols[currency] || currency}`;

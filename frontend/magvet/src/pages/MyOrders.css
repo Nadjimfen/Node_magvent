@@ -1,0 +1,118 @@
+.orders-page {
+  max-width: 980px;
+  margin: 32px auto;
+  padding: 0 20px 48px;
+}
+
+.order-card {
+  margin-top: 16px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.order-card-header,
+.order-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-card-header div {
+  display: grid;
+  gap: 4px;
+}
+
+.order-status {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-annulee { background: #fee2e2; color: #b91c1c; }
+.status-livree, .status-remboursee { background: #dcfce7; color: #166534; }
+
+.order-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.order-card-grid h2,
+.return-form h2 {
+  font-size: 16px;
+}
+
+.order-actions {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.order-primary,
+.order-secondary,
+.order-danger {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.order-primary { border: 0; background: #2563eb; color: #fff; }
+.order-secondary { border: 1px solid #94a3b8; background: #fff; color: #334155; }
+.order-danger { border: 1px solid #fca5a5; background: #fff1f2; color: #b91c1c; }
+
+.return-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.return-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.return-form select,
+.return-form textarea {
+  min-height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.orders-error {
+  padding: 10px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media (max-width: 680px) {
+  .order-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-card-header,
+  .order-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .order-primary,
+  .order-secondary,
+  .order-danger {
+    width: 100%;
+  }
+}

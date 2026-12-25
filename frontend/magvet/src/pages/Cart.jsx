@@ -3,9 +3,11 @@ import { useCart } from '../contexts/CartContext.js';
 import './Cart.css';
 import { formatPrice } from '../utils/currency';
 import { UPLOADS_URL } from '../config/api';
+import { useNavigate } from 'react-router-dom';
 
 const Cart = () => {
   const { cartItems, removeFromCart, user } = useCart();
+  const navigate = useNavigate();
 
   const totalQuantity = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
   const totalsByCurrency = cartItems.reduce((totals, item) => {
@@ -83,6 +85,9 @@ const Cart = () => {
             ))}
             <button className="btn print-btn" onClick={handlePrint}>
               🖨️ Imprimer le ticket
+            </button>
+            <button className="btn checkout-btn" onClick={() => navigate('/checkout')}>
+              Continuer la commande
             </button>
           </div>
         </>

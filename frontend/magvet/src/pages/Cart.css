@@ -237,6 +237,12 @@
     border-radius: 5px;
     cursor: pointer;
   }
+
+  .checkout-btn {
+    width: 100%;
+    margin-top: 10px;
+    background-color: #2563eb;
+  }
   
   @media print {
     body * {

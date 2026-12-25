@@ -57,6 +57,9 @@ app.get('/', (req, res) => {
 const cartLogRoute = require('./routes/cartlogs');
 app.use('/api/cartlogs', cartLogRoute);
 
+const orderRoutes = require('./routes/orders');
+app.use('/api/orders', orderRoutes);
+
 
 
 // 🚀 Lancer le serveur en local

@@ -10,6 +10,12 @@ const cartItemSchema = new mongoose.Schema({
     type: Object,
     required: true,
   },
+  quantity: {
+    type: Number,
+    required: true,
+    default: 1,
+    min: 1,
+  },
 });
 
 module.exports = mongoose.model('CartItem', cartItemSchema);

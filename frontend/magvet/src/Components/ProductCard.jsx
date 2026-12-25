@@ -14,19 +14,15 @@ const ProductCard = ({ product, onButtonClick, buttonLabel = "Ajouter au panier"
 
   const handleClick = () => {
     if (!user) {
-      alert("Utilisateur non connecté !");
+      if (onButtonClick) onButtonClick(product);
+      toast.success(`${product.name} ajouté au panier ✅`);
       return;
     }
-    if (user) {
-      // Enregistrer l’ajout côté admin
-      axios.post(getApiUrl("cartlog"), {
-  userId: user._id,
-  productId: product._id,
-  quantity: 1,
-});
-
-    }
-    
+    axios.post(getApiUrl("cartlogs"), {
+      userId: user._id,
+      productId: product._id,
+      quantity: 1,
+    });
 
     if (onButtonClick) {
       onButtonClick(product);

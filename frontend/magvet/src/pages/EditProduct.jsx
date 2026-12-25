@@ -16,7 +16,7 @@ const EditProduct = () => {
     category: '',
     gender: '',
     quantite: '',
-    currency: 'EUR',
+    currency: 'DZD',
   });
   const [categories, setCategories] = useState([]);
 
@@ -113,10 +113,8 @@ const handleSubmit = async (e) => {
                 <option key={clothingSize} value={clothingSize}>{clothingSize}</option>
               ))}
         </select>
-        <select name="currency" value={formData.currency || 'EUR'} onChange={handleChange} required>
+        <select name="currency" value={formData.currency || 'DZD'} onChange={handleChange} required>
           <option value="DZD">Dinar algérien (DZD)</option>
-          <option value="EUR">Euro (EUR)</option>
-          <option value="USD">Dollar américain (USD)</option>
         </select>
         <select name="gender" value={formData.gender} onChange={handleChange} required>
           <option value="">Sexe</option>

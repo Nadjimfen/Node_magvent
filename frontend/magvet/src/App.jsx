@@ -20,6 +20,10 @@ import CategoryManager from './Components/CategoryManager';
 import ProtectedRoute from './Components/ProtectedRoute';
 import AdminCarts from './Components/AdminCarts';
 import AuthModal from './Components/AuthModal';
+import Checkout from './pages/Checkout';
+import MyOrders from './pages/MyOrders';
+import PurchaseTerms from './pages/PurchaseTerms';
+import AdminOrders from './pages/AdminOrders';
 
 
 <Routes>
@@ -58,7 +62,11 @@ function App() {
         <Route path="/admin/categories" element={<ProtectedRoute role="admin"><CategoryManager /></ProtectedRoute>} />
         <Route path="/admin/carts" element={<ProtectedRoute role="admin"><AdminCarts /></ProtectedRoute>} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/mes-commandes" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
+        <Route path="/conditions-dachat" element={<PurchaseTerms />} />
         <Route path="/contacts" element={<Contact />} />
+        <Route path="/admin/orders" element={<ProtectedRoute role="admin"><AdminOrders /></ProtectedRoute>} />
         <Route path="/edit-product/:id" element={<ProtectedRoute role="admin"><EditProduct /></ProtectedRoute>} />
       </Routes>
 
