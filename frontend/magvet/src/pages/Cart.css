@@ -243,6 +243,14 @@
     margin-top: 10px;
     background-color: #2563eb;
   }
+
+  .cart-summary {
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+  }
   
   @media print {
     body * {

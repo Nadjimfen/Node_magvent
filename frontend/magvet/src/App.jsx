@@ -39,7 +39,14 @@ function App() {
     document.title = 'MyChop';
     const currentRoute = `${location.pathname}${location.search}${location.hash}`;
     sessionStorage.setItem('lastRoute', currentRoute);
-    window.history.replaceState({}, '', '/');
+
+    if (location.hash) {
+      window.setTimeout(() => {
+        document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, [location]);
 
   return (

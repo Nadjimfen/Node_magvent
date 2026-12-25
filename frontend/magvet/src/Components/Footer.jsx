@@ -1,5 +1,5 @@
 import './Footer.css';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { AuthContext } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -7,15 +7,6 @@ import { useLanguage } from '../contexts/LanguageContext';
 const Footer = () => {
   const { user, openAuthModal } = useContext(AuthContext);
   const { t } = useLanguage();
-  const navigate = useNavigate();
-
-  const goToHomeSection = (sectionId) => {
-    navigate('/');
-    window.setTimeout(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100);
-  };
-
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -44,7 +35,8 @@ const Footer = () => {
           <ul className="footer-links">
             <li><Link to="/">{t('home')}</Link></li>
             <li><Link to="/products">{t('products')}</Link></li>
-            <li><button type="button" className="footer-link-btn" onClick={() => goToHomeSection('services')}>{t('services')}</button></li>
+            <li><Link to="/#services">{t('services')}</Link></li>
+            <li><Link to="/#produits">{t('products')}</Link></li>
             <li><Link to="/contacts">{t('contact')}</Link></li>
             {user?.role === 'user' && <li><Link to="/cart">{t('myCart')}</Link></li>}
             {user?.role === 'admin' && <li><Link to="/admin">{t('admin')}</Link></li>}

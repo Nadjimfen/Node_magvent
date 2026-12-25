@@ -10,10 +10,10 @@ const PrintInvoice = ({ order, customerName, seller, printActive = false }) => {
       <header className="print-invoice-header">
         <div>
           <strong className="print-invoice-brand">MYCHOP</strong>
-          <p>{seller?.name}</p>
-          <p>{seller?.address}</p>
-          <p>RC : {seller?.tradeRegister}</p>
-          <p>{seller?.contact}</p>
+          {seller?.name && <p>{seller.name}</p>}
+          {seller?.address && <p>{seller.address}</p>}
+          {seller?.tradeRegister && <p>RC : {seller.tradeRegister}</p>}
+          {seller?.contact && <p>{seller.contact}</p>}
         </div>
         <div className="print-invoice-title">
           <h2>FACTURE</h2>

@@ -15,10 +15,10 @@ const PurchaseTerms = () => {
   }, []);
 
   const seller = sellerInfo?.seller || {
-    name: 'À renseigner',
-    address: 'À renseigner',
-    tradeRegister: 'À renseigner',
-    contact: 'À renseigner'
+    name: 'MyChop',
+    address: '',
+    tradeRegister: '',
+    contact: 'contact@magvet.com'
   };
 
   return (
@@ -30,9 +30,9 @@ const PurchaseTerms = () => {
         <section>
           <h2>1. Vendeur</h2>
           <p>Nom : {seller.name}</p>
-          <p>Adresse : {seller.address}</p>
-          <p>Registre de commerce : {seller.tradeRegister}</p>
-          <p>Contact : {seller.contact}</p>
+          {seller.address && <p>Adresse : {seller.address}</p>}
+          {seller.tradeRegister && <p>Registre de commerce : {seller.tradeRegister}</p>}
+          {seller.contact && <p>Contact : {seller.contact}</p>}
         </section>
 
         <section>

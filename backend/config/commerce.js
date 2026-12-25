@@ -9,9 +9,9 @@ module.exports = {
   returnWindowWeekdays: 4,
   refundWindowDays: 15,
   seller: {
-    name: process.env.SELLER_NAME || 'A renseigner',
-    address: process.env.SELLER_ADDRESS || 'A renseigner',
-    tradeRegister: process.env.SELLER_TRADE_REGISTER || 'A renseigner',
-    contact: process.env.SELLER_CONTACT || 'A renseigner'
+    name: process.env.SELLER_NAME || 'MyChop',
+    address: process.env.SELLER_ADDRESS || '',
+    tradeRegister: process.env.SELLER_TRADE_REGISTER || '',
+    contact: process.env.SELLER_CONTACT || 'contact@magvet.com'
   }
 };
