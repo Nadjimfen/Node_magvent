@@ -15,7 +15,7 @@ const Footer = () => {
           <p className="footer-credit">
             Développé par{' '}
             <a
-              href="https://nadjimportolioreact.vercel.app"
+              href="https://nadjimportfolioreact.vercel.app"
               target="_blank"
               rel="noreferrer"
             >
